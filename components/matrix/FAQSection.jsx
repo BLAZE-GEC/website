@@ -6,17 +6,17 @@ import { HelpCircle, ChevronDown } from 'lucide-react';
 
 const faqs = [
   {
-    q: "Who is eligible to participate in Ideator Hackathon 2026?",
-    a: "The hackathon is open to engineering college students all over India. Teams must consist of 3 to 4 members."
+    q: "Who was eligible to participate in Ideator Hackathon 2026?",
+    a: "The hackathon was open to engineering college students all over India, competing in teams of 3 to 4 members."
   },
   {
-    q: "What software tools are required for the hackathon?",
-    a: "The primary tools for the hackathon are MATLAB and Simulink. Participants will gain technical training through the MATLAB Technical Bootcamp starting August 27 & 28."
+    q: "What software tools were used for the hackathon?",
+    a: "The primary tools were MATLAB and Simulink. Participants received technical training through the MATLAB Technical Bootcamp held on August 27 & 28."
   },
    
   {
-    q: "What is required in the final online submission package?",
-    a: "Submissions are due by September 16 on the official portal. The package must include: (1) Project Abstract, (2) MATLAB / Simulink Files, (3) Source Code (where applicable), (4) Demonstration Video."
+    q: "What was required in the final online submission package?",
+    a: "Submissions closed on September 16 on the official portal. Each package included: (1) Project Abstract, (2) MATLAB / Simulink Files, (3) Source Code (where applicable), and (4) Demonstration Video."
   },
  
    
@@ -58,7 +58,7 @@ const FAQSection = () => {
             transition={{ delay: 0.2 }}
             className="dark:text-gray-400 light:text-slate-600 max-w-2xl mx-auto text-lg"
           >
-            Everything you need to know about the event, registration, and participation.
+            Key details from the MATRIX 2026 edition, format, and submission requirements.
           </motion.p>
         </div>
 

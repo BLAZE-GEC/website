@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { ChevronRight, Terminal } from 'lucide-react';
 
 export default function Footer() {
@@ -22,7 +23,7 @@ export default function Footer() {
     <footer className="relative bg-[#040705] border-t border-gray-900 pt-10 pb-8 text-gray-400 font-mono text-xs overflow-hidden z-10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
-        {/* Pre-Footer CTA Banner */}
+        {/* Pre-Footer Archive Banner */}
         <div className="glass-card p-6 sm:p-8 mb-10 rounded-3xl relative overflow-hidden border border-[#39FF14]/30 shadow-[0_0_40px_rgba(57,255,20,0.15)] flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-2 text-center md:text-left">
             <div
@@ -30,25 +31,23 @@ export default function Footer() {
               style={{ fontFamily: "'Press Start 2P', monospace", fontSize: '8px' }}
             >
               <Terminal className="w-3 h-3 text-[#39FF14]" />
-              <span>[!] REGISTRATION PORTAL CLOSED</span>
+              <span>MATRIX 2026 • EVENT ARCHIVE</span>
             </div>
             <h3
               className="text-lg sm:text-xl font-bold text-white tracking-tight text-shadow-[#39FF14]"
               style={{ fontFamily: "'Press Start 2P', monospace", lineHeight: '1.5' }}
             >
-              ENGINEER THE FUTURE WITH MATLAB AI — BY IDEATOR CLUB
+              ENGINEERED WITH MATLAB AI — BY IDEATOR CLUB
             </h3>
           </div>
-          <a
-            href="https://unstop.com/o/pNE0AoV?lb=useZi1fZ&utm_medium=Share&utm_source=iecyrqwn36473&utm_campaign=Online_coding_challenge"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/Milestones"
             className="px-5 py-3 rounded-xl bg-[#39FF14] text-[#060A07] font-bold text-xs shadow-[0_0_20px_rgba(57,255,20,0.5)] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer shrink-0"
             style={{ fontFamily: "'Press Start 2P', monospace", fontSize: '8px' }}
           >
-            <span>REGISTRATION CLOSED</span>
+            <span>ALL MILESTONES</span>
             <ChevronRight className="w-3.5 h-3.5" />
-          </a>
+          </Link>
         </div>
 
         {/* Footer Bottom Bar */}

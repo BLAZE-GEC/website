@@ -8,7 +8,7 @@ export default function Template({ children }) {
   // Matrix page has its own fixed-position background canvas.
   // The page-fade-in animation uses CSS transform which creates a
   // containing block that breaks position:fixed — skip it here.
-  if (pathname?.toLowerCase().startsWith("/matrix")) {
+  if (pathname?.toLowerCase().startsWith("/matrix") || pathname?.toLowerCase().startsWith("/batonignite")) {
     return <>{children}</>;
   }
 

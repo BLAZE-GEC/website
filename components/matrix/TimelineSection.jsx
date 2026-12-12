@@ -18,11 +18,11 @@ export default function TimelineSection() {
       date: 'AUG 15 – AUG 25',
       title: 'Registration & Team Onboarding',
       description:
-        'Teams of 3 to 4 members from colleges all over India can register for MATRIX. After registration, teams receive access to the challenge information and can select one domain and one problem statement.',
+        'Teams of 3 to 4 members from engineering colleges across India registered for MATRIX and selected one domain and one problem statement.',
       icon: Rocket,
       accent:
         'border-[#39FF14] text-[#39FF14] bg-[#39FF14]/10',
-      status: 'REGISTRATION CLOSED',
+      status: 'COMPLETED',
     },
 
     {
@@ -30,11 +30,11 @@ export default function TimelineSection() {
       date: 'AUG 26',
       title: 'Hackathon Kick-off',
       description:
-        'The hackathon officially begins on August 26. Participants are introduced to the MATRIX challenge, domains, workflow, and development process.',
+        'The hackathon officially kicked off on August 26, introducing participants to the MATRIX challenge, domains, workflow, and development process.',
       icon: Calendar,
       accent:
         'border-[#00E5FF] text-[#00E5FF] bg-[#00E5FF]/10',
-      status: 'HACKATHON STARTS',
+      status: 'COMPLETED',
     },
 
     {
@@ -42,11 +42,11 @@ export default function TimelineSection() {
       date: 'AUG 26 – SEP 14',
       title: 'Innovation & Development Phase',
       description:
-        'Teams work independently on their selected problem statement, develop their solution using MATLAB and Simulink, and prepare their project for submission through the official Ideator MATRIX Hackathon Portal.',
+        'Teams worked independently on their selected problem statements, developed solutions using MATLAB and Simulink, and prepared their projects for submission through the official Ideator MATRIX Hackathon Portal.',
       icon: Rocket,
       accent:
         'border-emerald-400 text-emerald-400 bg-emerald-400/10',
-      status: 'DEVELOPMENT PHASE',
+      status: 'COMPLETED',
     },
 
     {
@@ -54,23 +54,23 @@ export default function TimelineSection() {
       date: 'AUG 27 – AUG 28',
       title: 'MATLAB & Simulink Technical Bootcamp',
       description:
-        'Technical bootcamp sessions conducted by MathWorks experts, subject to collaboration. Sessions cover MATLAB Onramp, Simulink Onramp, AI workflows in MATLAB, engineering design methodology, simulation-based problem solving, best practices, live demonstrations and interactive Q&A.',
+        'Technical bootcamp sessions were conducted by MathWorks experts, covering MATLAB Onramp, Simulink Onramp, AI workflows in MATLAB, engineering design methodology, simulation-based problem solving, live demonstrations, and interactive Q&A.',
       icon: BookOpen,
       accent:
         'border-[#E16725] text-[#E16725] bg-[#E16725]/10',
-      status: 'TECHNICAL BOOTCAMP',
+      status: 'COMPLETED',
     },
 
     {
       id: '05',
-      date: 'SEP 10- SEP14',
+      date: 'SEP 10 – SEP 16',
       title: 'Online Submission & Preliminary Evaluation',
       description:
-        'Teams submit their completed project through the official Ideator MATRIX Hackathon Portal. Submitted projects proceed through the preliminary evaluation process.',
+        'Teams submitted their completed projects through the official Ideator MATRIX Hackathon Portal for preliminary evaluation.',
       icon: Send,
       accent:
         'border-[#E16725] text-[#E16725] bg-[#E16725]/10',
-      status: 'SUBMISSION DEADLINE',
+      status: 'COMPLETED',
     },
 
     {
@@ -78,11 +78,11 @@ export default function TimelineSection() {
       date: 'GRAND FINALE',
       title: 'Grand Finale at GEC Thrissur',
       description:
-        'The top teams present at the Grand Finale, which includes a Live Engineering Challenge, held at GEC Thrissur.',
+        'The top finalist teams presented their solutions and competed in the Live Engineering Challenge held at GEC Thrissur.',
       icon: CheckCircle2,
       accent:
         'border-purple-400 text-purple-400 bg-purple-400/10',
-      status: 'GRAND FINALE',
+      status: 'EVENT CONCLUDED',
     },
   ];
 
@@ -138,8 +138,8 @@ export default function TimelineSection() {
               lineHeight: '1.7',
             }}
           >
-            Follow MATRIX from registration
-            to the Grand Finale.
+            A look back at MATRIX 2026 from registration to the Grand Finale.
+
           </motion.p>
 
         </div>

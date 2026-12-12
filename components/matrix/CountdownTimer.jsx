@@ -25,7 +25,7 @@ export default function RegistrationCounter() {
           </span>
           
           <span className="block mt-2 text-xs sm:text-sm font-mono text-[#39FF14]/70">
-            Thank you for the overwhelming response!
+            2026 Edition Concluded • Thank you for the overwhelming response!
           </span>
         </div>
 

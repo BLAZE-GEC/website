@@ -139,7 +139,7 @@ export default function BackgroundAnimation() {
     };
   }, []);
 
-  if (pathname?.toLowerCase().startsWith("/matrix")) {
+  if (pathname?.toLowerCase().startsWith("/matrix") || pathname?.toLowerCase().startsWith("/batonignite")) {
     return null;
   }
 

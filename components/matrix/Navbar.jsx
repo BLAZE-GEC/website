@@ -141,7 +141,7 @@ export default function Navbar() {
             style={{ fontFamily: "'Press Start 2P', monospace", fontSize: '9px' }}
           >
             <Search className="w-3 h-3" />
-            <span>VIEW YOUR TEAM</span>
+            <span>TEAM ARCHIVE</span>
           </button>
         </div>
 
@@ -230,7 +230,7 @@ export default function Navbar() {
                   className="w-full py-3 rounded-xl block bg-[#39FF14] text-[#060A07] font-bold text-center shadow-[0_0_20px_rgba(57,255,20,0.5)] cursor-pointer active:scale-98 transition-all"
                   style={{ fontFamily: "'Press Start 2P', monospace", fontSize: '8px' }}
                 >
-                  VIEW YOUR TEAM
+                  TEAM ARCHIVE
                 </button>
               </div>
             </motion.div>

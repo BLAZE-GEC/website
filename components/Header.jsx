@@ -8,55 +8,52 @@ import { usePathname } from "next/navigation";
 
 const Header = () => {
   const pathname = usePathname();
-  if (pathname?.toLowerCase().startsWith("/matrix")) {
+  const lowerPath = pathname?.toLowerCase();
+  if (lowerPath?.startsWith("/matrix") || lowerPath?.startsWith("/batonignite")) {
     return null;
   }
 
   return (
-    <header className="py-4 md:py-5 bg-bgPrimary/95 backdrop-blur-sm sticky top-0 z-50 border-b border-primary/10">
-      {/* The magic is here: adding px-4 md:px-6 gives equal spacing on both left and right edges! */}
-      <div className="container mx-auto px-4 md:px-6 flex justify-between items-center">
-        
-        <Link href="/">
-          {/* Kept the tight spacing for the plane and text */}
-          <div className="flex items-center gap-0">
+    <header className="py-3 md:py-3.5 bg-bgPrimary/95 backdrop-blur-sm sticky top-0 z-50 border-b border-primary/10">
+      <div className="w-full max-w-[1400px] mx-auto px-4 md:px-8 flex justify-between items-center gap-4">
+        <Link href="/" className="shrink-0 flex items-center">
+          <div className="flex items-center">
             <Image
               src="/assests/ideator_plane.png"
               alt=""
-              width={60}
-              height={60}
+              width={48}
+              height={48}
               priority
-              className="h-14 md:h-16 w-auto object-contain"
+              className="h-11 md:h-12 w-auto object-contain shrink-0"
             />
             <Image
               src="/assests/ideator.png"
               alt="IDEATOR"
-              width={140}
-              height={46}
+              width={130}
+              height={42}
               priority
-              className="h-7 md:h-8 w-auto object-contain -ml-7"
+              className="h-6 md:h-7 w-auto object-contain -ml-3 shrink-0"
               style={{ filter: "brightness(0)" }}
             />
           </div>
         </Link>
 
-        {/* Back to normal centered spacing for the navigation links */}
-        <div className="hidden xl:flex items-center mx-8">
+        <div className="hidden xl:flex items-center justify-center flex-1 min-w-0">
           <Nav />
         </div>
 
-        <div className="hidden xl:block">
+        <div className="hidden xl:block shrink-0">
           <a
             href="https://chat.whatsapp.com/I2rhnqfn3W26f3y0CMqY4a"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-block whitespace-nowrap shrink-0 bg-accent hover:bg-accent-hover text-white font-semibold text-sm tracking-wide px-5 py-2.5 rounded-full transition-all duration-300 hover:scale-105"
+            className="inline-block whitespace-nowrap shrink-0 bg-accent hover:bg-accent-hover text-white font-semibold text-xs tracking-wide px-4 py-2.5 rounded-full transition-all duration-300 hover:scale-105"
           >
             JOIN OUR COMMUNITY
           </a>
         </div>
 
-        <div className="xl:hidden">
+        <div className="xl:hidden shrink-0">
           <MobileNav />
         </div>
       </div>

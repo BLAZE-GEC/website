@@ -78,7 +78,7 @@ export default function ContactSection() {
             style={{ fontFamily: "'Press Start 2P', monospace" }}
           >
             <Headphones className="w-3 h-3 text-[#39FF14]" />
-            <span>SUPPORT & ENQUIRIES</span>
+            <span>ORGANIZING TEAM</span>
           </motion.div>
 
           <motion.h2
@@ -90,7 +90,7 @@ export default function ContactSection() {
             className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight mb-3"
             style={{ fontFamily: "'Press Start 2P', monospace", lineHeight: '1.4' }}
           >
-            FOR ENQUIRIES:
+            EVENT COORDINATORS:
           </motion.h2>
         </div>
 

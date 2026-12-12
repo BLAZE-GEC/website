@@ -10,6 +10,7 @@ const quickLinks = [
   { name: "Projects Gallery", path: "/Projects" },
   { name: "Photo Gallery", path: "/Gallery" },
   { name: "Upcoming Events", path: "/Events" },
+  { name: "Milestones", path: "/Milestones" },
   { name: "Our Team", path: "/Team" },
 ];
 
@@ -34,12 +35,12 @@ const Footer = () => {
   const pathname = usePathname();
   const year = new Date().getFullYear();
 
-  if (pathname?.toLowerCase().startsWith("/matrix")) {
+  if (pathname?.toLowerCase().startsWith("/matrix") || pathname?.toLowerCase().startsWith("/batonignite")) {
     return null;
   }
 
   return (
-    <footer className="bg-primary text-bgPrimary mt-20">
+    <footer className={`bg-primary text-bgPrimary ${pathname?.toLowerCase().startsWith("/batonignite") ? "mt-0" : "mt-20"}`}>
       <div className="container mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-3 gap-10">
 
         {/* Brand column */}

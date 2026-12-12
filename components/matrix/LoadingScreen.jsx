@@ -9,7 +9,7 @@ const bootMessages = [
   'LOADING MATHWORKS AI ENGINE...',
   'CONFIGURING SIMULINK TOOLBOXES...',
   'CONNECTING IDEATOR GECT PORTAL...',
-  'MATRIX SYSTEM ONLINE ✓'
+  'MATRIX 2026 ARCHIVE READY ✓'
 ];
 
 const LoadingScreen = ({ onComplete }) => {

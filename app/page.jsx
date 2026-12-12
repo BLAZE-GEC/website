@@ -48,25 +48,96 @@ const aboutGridImages = [
   { src: "/assests/placementpgm.jpg", alt: "Brainstorming" },
 ];
 
-// Cyclic smooth looping slideshow component
+function BatonPosterSlide() {
+  return (
+    <Link
+      href="/BatonIgnite"
+      className="relative w-full h-full flex flex-col justify-between p-5 pb-12 bg-[#040B1A] text-white group overflow-hidden"
+    >
+      {/* Official Generated Poster Backdrop */}
+      <Image
+        src="/assets/baton/poster-bg.jpg"
+        alt="Baton Ignite 2027 Poster"
+        fill
+        className="object-cover transition-transform duration-700 group-hover:scale-105"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#040B1A]/90 via-[#040B1A]/35 to-[#040B1A]/85" />
+
+      {/* Top co-branded logos */}
+      <div className="relative z-10 flex items-center justify-between gap-2">
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+          <Image
+            src="/assests/ideator_white.png"
+            alt="Ideator Club"
+            width={70}
+            height={20}
+            className="h-4 w-auto object-contain"
+          />
+          <span className="text-white/50 text-[10px]">×</span>
+          <Image
+            src="/assets/baton/baton-white-color.png"
+            alt="Baton Systems"
+            width={70}
+            height={20}
+            className="h-4 w-auto object-contain"
+          />
+        </div>
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F46A25] text-white shadow">
+          17–18 Jan 2027
+        </span>
+      </div>
+
+      {/* Center poster headline */}
+      <div className="relative z-10 my-auto text-center px-2">
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#38BDF8] mb-1">
+          AI &amp; Machine Learning Hackathon
+        </span>
+        <h2
+          className="font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-tight"
+          style={{ color: "#ffffff", textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}
+        >
+          BATON IGNITE <span className="text-[#FF8C4B]">2027</span>
+        </h2>
+        <p className="text-xs text-white/80 mt-2">
+          ₹85,000 Prize Pool • Baton Systems Recruitment Track
+        </p>
+        <span className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-[#040B1A] text-xs font-bold group-hover:bg-[#38BDF8] transition-colors">
+          Explore Event →
+        </span>
+      </div>
+    </Link>
+  );
+}
+
+// Cyclic smooth looping slideshow component (3s auto-changing slides + scrolling marquee banner)
 function UpcomingSlideshowTile() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isTransitioning, setIsTransitioning] = useState(true);
 
-  // Sequence: Pic 1 -> Pic 2 -> Pic 1 (Cloned for smooth forward transition)
+  // Sequence: Baton Ignite 2027 -> Smart GECT -> Baton Ignite 2027 (Cloned for smooth forward transition)
   const slides = [
+    {
+      type: "baton-poster",
+      key: "baton-1",
+    },
     {
       type: "image",
       image: "/assests/events1/smartgect.png",
+      key: "smartgect",
+    },
+    {
+      type: "baton-poster",
+      key: "baton-clone",
     },
   ];
 
+  const uniqueSlideCount = slides.length - 1;
+
   useEffect(() => {
-    // Only run the sliding timer if there is more than 1 image
     if (slides.length <= 1) return;
 
     const timer = setInterval(() => {
-      setCurrentSlide((prev) => prev + 1);
+      setCurrentSlide((prev) => (prev + 1) % slides.length);
     }, 3000);
     return () => clearInterval(timer);
   }, [slides.length]);
@@ -76,76 +147,69 @@ function UpcomingSlideshowTile() {
     if (currentSlide === slides.length - 1 && slides.length > 1) {
       setIsTransitioning(false);
       setCurrentSlide(0);
-      // Re-enable transition after a tiny tick so future slides glide normally
       setTimeout(() => setIsTransitioning(true), 50);
     }
   };
 
   return (
     <TiltCard className="relative rounded-2xl overflow-hidden shadow-sm h-[340px]" maxTilt={4}>
-      {/* Sliding Track for Backgrounds / Images */}
-      <div 
+      {/* Sliding Track for Backgrounds / Posters */}
+      <div
         className="absolute inset-0 flex"
-        style={{ 
+        style={{
           transform: `translateX(-${currentSlide * 100}%)`,
-          transition: isTransitioning && slides.length > 1 ? "transform 0.7s ease-in-out" : "none" 
+          transition: isTransitioning && slides.length > 1 ? "transform 0.7s ease-in-out" : "none",
         }}
         onTransitionEnd={handleTransitionEnd}
       >
-        {slides.map((slide, index) => (
-          <div key={index} className="min-w-full h-full relative flex-shrink-0">
-            {slide.type === "gradient" ? (
-              <div className="absolute inset-0" style={{ background: slide.bgStyle }} />
+        {slides.map((slide) => (
+          <div key={slide.key} className="min-w-full h-full relative flex-shrink-0">
+            {slide.type === "baton-poster" ? (
+              <BatonPosterSlide />
             ) : (
-              <Image src={slide.image} alt={slide.titleTop || "Event Image"} fill className="object-cover" />
+              <>
+                <Image
+                  src={slide.image}
+                  alt={slide.titleTop || "Upcoming Event Poster"}
+                  fill
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
+              </>
             )}
           </div>
         ))}
       </div>
 
-      {/* Dark gradient overlay for text readability */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
-
-      {/* Sliding Track for Texts */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div 
-          className="absolute inset-0 flex"
-          style={{ 
-            transform: `translateX(-${currentSlide * 100}%)`,
-            transition: isTransitioning && slides.length > 1 ? "transform 0.7s ease-in-out" : "none" 
-          }}
-        >
-          {slides.map((slide, index) => (
-            <div key={index} className="min-w-full h-full flex flex-col items-center justify-center text-center px-6 flex-shrink-0 pb-12">
-              {slide.titleTop && (
-                <h2
-                  style={{ color: "#fff", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}
-                  className="font-heading text-2xl md:text-3xl font-bold tracking-wide"
-                >
-                  {slide.titleTop}
-                </h2>
-              )}
-              {slide.titleBottom && (
-                <h3
-                  style={{ color: "#fff", textShadow: "0 2px 6px rgba(0,0,0,0.6)" }}
-                  className="font-heading text-3xl md:text-4xl font-bold mt-1"
-                >
-                  {slide.titleBottom}
-                </h3>
-              )}
-            </div>
-          ))}
-        </div>
+      {/* Slide Indicator Dots */}
+      <div className="absolute bottom-10 right-3 z-20 flex gap-1.5">
+        {Array.from({ length: uniqueSlideCount }).map((_, idx) => {
+          const activeIdx = currentSlide % uniqueSlideCount;
+          return (
+            <button
+              key={idx}
+              type="button"
+              aria-label={`Show upcoming slide ${idx + 1}`}
+              onClick={() => {
+                setIsTransitioning(true);
+                setCurrentSlide(idx);
+              }}
+              className={`w-2 h-2 rounded-full transition-colors ${
+                activeIdx === idx ? "bg-accent" : "bg-white/45"
+              }`}
+            />
+          );
+        })}
       </div>
 
       {/* Continuous Marquee Banner at the Bottom */}
       <div className="absolute bottom-0 left-0 w-full bg-accent overflow-hidden py-2 z-10">
         <div className="ticker-track">
           <span className="ticker-text">
-            ● COMING SOON • COMING SOON • COMING SOON • COMING SOON • COMING SOON •
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
           </span>
           <span className="ticker-text">
-            ● COMING SOON • COMING SOON • COMING SOON • COMING SOON • COMING SOON •
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
           </span>
         </div>
       </div>
@@ -155,7 +219,7 @@ function UpcomingSlideshowTile() {
           display: flex;
           width: max-content;
           white-space: nowrap;
-          animation: tickerScrollLocal 10s linear infinite;
+          animation: tickerScrollLocal 12s linear infinite;
         }
         .ticker-text {
           color: white;

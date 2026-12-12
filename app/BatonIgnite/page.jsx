@@ -1,0 +1,193 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { MotionConfig, motion } from "framer-motion";
+import "./fuse.css";
+import {
+  BATON_SYSTEMS_URL,
+  CountdownUnit,
+  DEFAULT_TELEMETRY,
+  SocialLinksRow,
+  computeTelemetry,
+} from "./shared";
+import { NeuralNetworkBackground } from "./NeuralBackground";
+
+const EASE = [0.22, 1, 0.36, 1];
+
+export default function BatonIgniteComingSoonPage() {
+  const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
+
+  useEffect(() => {
+    const prevBg = document.body.style.backgroundColor;
+    document.body.style.backgroundColor = "#07090F";
+
+    const update = () => setTelemetry(computeTelemetry(new Date()));
+    update();
+    const timer = setInterval(update, 1000);
+
+    return () => {
+      clearInterval(timer);
+      document.body.style.backgroundColor = prevBg;
+    };
+  }, []);
+
+  return (
+    <MotionConfig reducedMotion="user">
+      <div className="b">
+        <NeuralNetworkBackground />
+
+        <header className="nv">
+          <div className="nv-logo-slot">
+            <div className="nv-collab">
+              <Link href="/" aria-label="Ideator Club Home">
+                <img
+                  src="/assets/baton-ignite/ideator-innovation-logo.png"
+                  alt="Ideator Centre for Innovation"
+                  className="nv-collab-ideator"
+                />
+              </Link>
+              <span className="nv-collab-x" aria-hidden="true">
+                ×
+              </span>
+              <a
+                href={BATON_SYSTEMS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Baton Systems"
+              >
+                <img
+                  src="/assets/baton-ignite/baton-systems-logo.png"
+                  alt="Baton Systems"
+                  className="nv-collab-baton"
+                />
+              </a>
+            </div>
+          </div>
+
+          <Link href="/" className="btn">
+            <span className="arrow">←</span> BACK TO IDEATOR
+          </Link>
+        </header>
+
+        <main
+          className="cs-neural"
+          style={{
+            minHeight: "calc(100vh - 93px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "56px 24px",
+          }}
+        >
+          <motion.section
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: EASE }}
+            style={{
+              width: "min(680px, 100%)",
+              background: "rgba(7, 9, 15, 0.84)",
+              border: "1px solid var(--ln)",
+              padding: "clamp(32px, 5vw, 56px)",
+              textAlign: "center",
+              backdropFilter: "blur(10px)",
+              WebkitBackdropFilter: "blur(10px)",
+            }}
+          >
+            <div
+              className="lb"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                color: "var(--or)",
+                marginBottom: 24,
+              }}
+            >
+              <span className="live-dot" /> COMING SOON
+            </div>
+
+            <div style={{ maxWidth: 340, margin: "0 auto 14px" }}>
+              <img
+                src="/assets/baton-ignite/baton-ignite-logo.png"
+                alt="Baton Ignite 2027"
+                style={{ width: "100%", height: "auto", display: "block" }}
+              />
+            </div>
+
+            <div
+              className="hero-year-row"
+              style={{ justifyContent: "center", marginTop: 8 }}
+            >
+              <span className="hero-year-rule" />
+              <span className="hero-year hero-year-glitch" data-text="2027">
+                2027
+              </span>
+              <span className="hero-year-rule" />
+            </div>
+
+            <h1
+              style={{
+                fontSize: "clamp(30px, 4.5vw, 48px)",
+                marginTop: 22,
+                lineHeight: 1.08,
+              }}
+            >
+              The fuse is almost lit.
+            </h1>
+
+            <p
+              style={{
+                color: "#C9C4B8",
+                maxWidth: 480,
+                margin: "16px auto 0",
+                fontSize: 16,
+              }}
+            >
+              Ideator Club GECT × Baton Systems present a two-day AI &amp; ML
+              hackathon. Full mission brief, timeline, and registrations are
+              launching shortly.
+            </p>
+
+            <div
+              style={{
+                maxWidth: 460,
+                margin: "34px auto 0",
+                textAlign: "left",
+              }}
+            >
+              <div
+                className="lb"
+                style={{ textAlign: "center", marginBottom: 10 }}
+              >
+                GRAND FINALE STARTS IN
+              </div>
+              <div className="cdn">
+                <CountdownUnit value={telemetry.d} label="DAYS" />
+                <CountdownUnit value={telemetry.h} label="HOURS" />
+                <CountdownUnit value={telemetry.m} label="MINS" />
+                <CountdownUnit value={telemetry.s} label="SECS" />
+              </div>
+            </div>
+
+            <div
+              style={{
+                marginTop: 34,
+                paddingTop: 28,
+                borderTop: "1px solid var(--ln)",
+              }}
+            >
+              <SocialLinksRow direction="row" />
+            </div>
+
+            <div style={{ marginTop: 28 }}>
+              <Link href="/" className="btn-ghost">
+                ← RETURN TO IDEATOR WEBSITE
+              </Link>
+            </div>
+          </motion.section>
+        </main>
+      </div>
+    </MotionConfig>
+  );
+}

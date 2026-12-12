@@ -1,12 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function PageLoader() {
+  const pathname = usePathname();
   const [visible, setVisible] = useState(true);
   const [fadingOut, setFadingOut] = useState(false);
 
+  const isBatonIgnite = pathname?.toLowerCase().startsWith("/batonignite");
+
   useEffect(() => {
+    if (isBatonIgnite) return undefined;
     // Optimized timing: show for a brief beat (400ms) so the animation is visible,
     // then fade out and remove quickly (700ms total) to speed up page availability.
     const fadeTimer = setTimeout(() => setFadingOut(true), 400);
@@ -15,9 +20,9 @@ export default function PageLoader() {
       clearTimeout(fadeTimer);
       clearTimeout(removeTimer);
     };
-  }, []);
+  }, [isBatonIgnite]);
 
-  if (!visible) return null;
+  if (isBatonIgnite || !visible) return null;
 
   return (
     <div

@@ -8,30 +8,30 @@ export default function AnnouncementsTicker() {
   const announcements = [
     {
       id: 1,
-      badge: 'BOOTCAMP KICKOFF',
-      text: '📢 MATLAB & Simulink Technical Bootcamp on August 27 & 28 conducted by MathWorks experts.',
+      badge: 'BOOTCAMP',
+      text: '📢 MATLAB & Simulink Technical Bootcamp was conducted on August 27 & 28 by MathWorks experts.',
       date: 'AUG 27 & 28',
       color: 'border-[#39FF14] text-[#39FF14]'
     },
     {
       id: 2,
-      badge: 'SUBMISSION DEADLINE',
-      text: '💡 Project Submission Deadline on September 16 via official portal.',
+      badge: 'SUBMISSIONS',
+      text: '💡 Project submissions concluded on September 16 via the official MATRIX portal.',
       date: 'SEP 16',
       color: 'border-[#E16725] text-[#E16725]'
     },
     {
       id: 3,
       badge: 'TOP 12 FINALISTS',
-      text: '🚀 Top 12 Finalist Teams announcement on September 18 after 2-tier screening.',
+      text: '🚀 Top 12 Finalist Teams were announced on September 18 after 2-tier screening.',
       date: 'SEP 18',
       color: 'border-[#00E5FF] text-[#00E5FF]'
     },
     {
       id: 4,
       badge: 'GRAND FINALE',
-      text: '🏆 Grand Finale & Live Challenge at GEC Thrissur! ₹30,000 Prize Pool.',
-      date: 'Announced Later',
+      text: '🏆 Grand Finale & Live Challenge concluded at GEC Thrissur with a ₹30,000 Prize Pool.',
+      date: 'COMPLETED',
       color: 'border-[#39FF14] text-[#39FF14]'
     }
   ];
@@ -41,7 +41,7 @@ export default function AnnouncementsTicker() {
 
   useEffect(() => {
     if (isPaused) return;
-    // Set to 5000ms (5 seconds) so contestants have plenty of time to read each message
+    // Set to 5000ms (5 seconds) so visitors have plenty of time to read each highlight
     const interval = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % announcements.length);
     }, 5000);
@@ -61,11 +61,11 @@ export default function AnnouncementsTicker() {
         
         {/* Left Icon Badge */}
         <div className="flex items-center gap-3 shrink-0">
-          <div className="p-2 rounded-xl bg-emerald-950 border border-[#39FF14]/50 text-[#39FF14] animate-pulse">
+          <div className="p-2 rounded-xl bg-emerald-950 border border-[#39FF14]/50 text-[#39FF14]">
             <Bell className="w-4 h-4" />
           </div>
           <span className="hidden sm:inline text-xs font-mono font-extrabold text-[#39FF14] tracking-wider uppercase">
-            LIVE TICKER:
+            EVENT ARCHIVE:
           </span>
         </div>
 

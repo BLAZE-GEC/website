@@ -19,8 +19,8 @@ const domains = [
     icon: Sprout,
     accent: '#39FF14',
     topics: [
-      '4 problem statements will be provided upon registration.',
-      'Choose only ONE problem statement from respective domain.',
+      '4 problem statements were provided to registered teams.',
+      'Each team selected ONE problem statement from their respective domain.',
     ],
   },
   {
@@ -32,8 +32,8 @@ const domains = [
     icon: ShieldAlert,
     accent: '#00E5FF',
     topics: [
-      '4 problem statements will be provided upon registration.',
-      'Choose only ONE problem statement from respective domain.',
+      '4 problem statements were provided to registered teams.',
+      'Each team selected ONE problem statement from their respective domain.',
     ],
   },
 ];
@@ -77,7 +77,7 @@ export default function AIThemesSection() {
               border: '1px solid rgba(57,255,20,0.25)',
             }}
           >
-            <span className="w-2 h-2 rounded-full bg-[#39FF14] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#39FF14]" />
 
             <span
               className="text-[#39FF14] text-xs uppercase tracking-[0.18em]"
@@ -107,7 +107,7 @@ export default function AIThemesSection() {
     `,
   }}
 >
-  CHOOSE YOUR DOMAIN
+  HACKATHON DOMAINS
 </h2>
 
           {/* Subtitle */}
@@ -120,7 +120,7 @@ export default function AIThemesSection() {
               lineHeight: '1.7',
             }}
           >
-            Select one domain and work on one problem statement.
+            Teams selected one domain and built their solution around an assigned problem statement.
           </p>
 
         </motion.div>
@@ -456,7 +456,7 @@ export default function AIThemesSection() {
               fontWeight: 400,
             }}
           >
-            A Team can only choose one domain  
+            Each participating team competed in one chosen domain
           </p>
         </motion.div>
 

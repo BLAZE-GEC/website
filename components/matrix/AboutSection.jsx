@@ -36,7 +36,7 @@ export default function AboutSection() {
       iconBg: 'dark:bg-cyan-950/60 light:bg-sky-100 dark:border-[#00E5FF]/40 light:border-sky-300',
       iconColor: 'dark:text-[#00E5FF] light:text-sky-700',
       title: 'Mentorship & Problem-Solving',
-      desc: 'To ensure a fair and level playing field, organizers and mentors will provide structured learning support through official bootcamps and orientation sessions. Teams are expected to independently apply the concepts and skills gained during the bootcamps to develop and implement their solutions.',
+      desc: 'To ensure a fair and level playing field, organizers and mentors provided structured learning support through official bootcamps and orientation sessions, while teams independently applied those skills to develop and implement their solutions.',
       bullets: ['Structured Learning Support', 'Independent Solution Development', 'Fair & Equal Participation']
     }
   ];
@@ -66,7 +66,7 @@ export default function AboutSection() {
             initial="hidden" whileInView="visible" viewport={{ once: true }} custom={2} variants={fadeUp}
             className="dark:text-gray-300 light:text-slate-700 text-sm sm:text-base leading-relaxed mb-8"
           >
-            Organized by <strong className="dark:text-white light:text-slate-900 font-bold">Ideator Club</strong> for engineering college students all over India, <strong className="text-[#39FF14] font-bold">Ideator Hackathon 2026</strong> is a 4-week program centered on MATLAB &amp; Simulink innovation. Teams of 3 to 4 members compete for top honors and exciting rewards.
+            Organized by <strong className="dark:text-white light:text-slate-900 font-bold">Ideator Club</strong> for engineering college students all over India, <strong className="text-[#39FF14] font-bold">Ideator Hackathon 2026</strong> was a 4-week program centered on MATLAB &amp; Simulink innovation. Teams of 3 to 4 members competed for top honors and exciting rewards.
           </motion.p>
 
           {/* 2-Line Formatted Heading */}

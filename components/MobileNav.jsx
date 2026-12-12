@@ -4,18 +4,7 @@ import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { CiMenuFries } from "react-icons/ci";
-
-const links = [
-  { name: "HOME", path: "/" },
-  { name: "ABOUT", path: "/About" },
-  { name: "PROJECTS", path: "/Projects" },
-  { name: "GALLERY", path: "/Gallery" },
-  { name: "EVENTS", path: "/Events" },
-  { name: "TEAM", path: "/Team" },
-  { name: "CONTACT", path: "/Contact" },
-  { name: "ALUMNI", path: "/Alumni" },
-  { name: "MATRIX", path: "/Matrix" },
-];
+import { navLinks, isNavLinkActive } from "./Nav";
 
 const MobileNav = () => {
   const pathname = usePathname();
@@ -26,8 +15,8 @@ const MobileNav = () => {
       </SheetTrigger>
       <SheetContent className="flex flex-col bg-bgPrimary border-l border-primary/10">
         <nav className="flex flex-col justify-center items-center gap-7 my-auto">
-          {links.map((link, index) => {
-            const isActive = link.path === pathname;
+          {navLinks.map((link, index) => {
+            const isActive = isNavLinkActive(link, pathname);
             return (
               <Link
                 href={link.path}

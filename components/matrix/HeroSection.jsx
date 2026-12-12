@@ -140,7 +140,7 @@ export default function HeroSection() {
                 letterSpacing: '0.06em',
               }}
             >
-              An All-IndiaMATLAB Simulink AI Engineering Hackathon, Open to All College Students
+              An All-India MATLAB &amp; Simulink AI Engineering Hackathon • 2026 Edition Archive
             </p>
           </motion.div>
 
@@ -162,7 +162,7 @@ export default function HeroSection() {
                   textShadow: '0 0 8px rgba(57,255,20,0.4)',
                 }}
               >
-                ⏱️ Registration Closed 
+                ✓ Event Concluded • 2026 Edition Archive
               </span>
             </div>
             <CountdownTimer targetDate="2026-08-25T19:00:00+05:30" />
@@ -182,7 +182,7 @@ export default function HeroSection() {
               onClick={() => setIsTeamModalOpen(true)}
               className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#39FF14] to-[#00FF66] text-[#060A07] font-extrabold text-sm font-mono tracking-wider shadow-[0_0_30px_rgba(57,255,20,0.6)] hover:scale-105 transition-all flex items-center gap-2 cursor-pointer"
             >
-              <span>VIEW YOUR TEAM</span>
+              <span>TEAM &amp; PROBLEM ARCHIVE</span>
               <ChevronRight className="w-4 h-4" />
             </button>
 
@@ -192,7 +192,7 @@ export default function HeroSection() {
               className="px-8 py-3.5 rounded-xl bg-[#0D110E]/90 border border-[#39FF14]/40 text-gray-100 font-bold text-sm font-mono tracking-wider hover:border-[#39FF14] hover:text-[#39FF14] shadow-[0_0_20px_rgba(57,255,20,0.15)] transition-all flex items-center gap-2 backdrop-blur-md cursor-pointer"
             >
               <Trophy className="w-4 h-4 text-[#39FF14]" />
-              <span>EXPLORE ₹30,000 PRIZE POOL</span>
+              <span>VIEW ₹30,000 PRIZES &amp; AWARDS</span>
             </button>
           </motion.div>
 
@@ -209,7 +209,7 @@ export default function HeroSection() {
               { icon: <Award className="w-5 h-5 text-[#E16725]" />, val: '₹30,000', label: 'Prize Pool + Rewards' },
               { icon: <Layers className="w-5 h-5 text-[#39FF14]" />, val: '4 Phases', label: 'Registration to Grand Finale' },
               { icon: <Code className="w-5 h-5 text-[#00E5FF]" />, val: 'MATLAB & Simulink', label: 'Primary Engineering Tools' },
-              { icon: <Zap className="w-5 h-5 text-[#39FF14]" />, val: '3–4 Members', label: 'Open to All Indian Colleges' },
+              { icon: <Zap className="w-5 h-5 text-[#39FF14]" />, val: '3–4 Members', label: 'Pan-India Student Teams' },
             ].map((item, i) => (
               <div
                 key={i}

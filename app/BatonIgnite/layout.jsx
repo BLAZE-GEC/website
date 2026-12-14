@@ -1,19 +1,27 @@
 import {
+  Barlow,
+  Chakra_Petch,
+  EB_Garamond,
   JetBrains_Mono,
-  Plus_Jakarta_Sans,
-  Space_Grotesk,
 } from "next/font/google";
 
-const displayFont = Space_Grotesk({
+const displayFont = Chakra_Petch({
   subsets: ["latin"],
   weight: ["600", "700"],
   variable: "--font-fuse-display",
 });
 
-const bodyFont = Plus_Jakarta_Sans({
+const bodyFont = Barlow({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-fuse-body",
+});
+
+const editorialFont = EB_Garamond({
+  subsets: ["latin"],
+  weight: ["500", "600"],
+  style: ["normal", "italic"],
+  variable: "--font-fuse-editorial",
 });
 
 const monoFont = JetBrains_Mono({
@@ -31,7 +39,7 @@ export const metadata = {
 export default function BatonIgniteLayout({ children }) {
   return (
     <div
-      className={`${displayFont.variable} ${bodyFont.variable} ${monoFont.variable}`}
+      className={`${displayFont.variable} ${bodyFont.variable} ${editorialFont.variable} ${monoFont.variable}`}
     >
       {children}
     </div>

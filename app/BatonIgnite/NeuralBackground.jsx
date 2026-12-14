@@ -41,6 +41,25 @@ export function NeuralNetworkBackground() {
       activeZoneEnergy: 0,
     };
 
+    const FLOCK_SLOTS = [
+      { back: 46, side: 0, scale: 0.084, ease: 0.095, leader: true, trail: true },
+      { back: 78, side: -28, scale: 0.072, ease: 0.078, leader: false, trail: false },
+      { back: 94, side: 26, scale: 0.076, ease: 0.072, leader: false, trail: true },
+      { back: 122, side: -10, scale: 0.074, ease: 0.062, leader: false, trail: false },
+      { back: 146, side: -38, scale: 0.066, ease: 0.054, leader: false, trail: false },
+      { back: 160, side: 20, scale: 0.068, ease: 0.048, leader: false, trail: true },
+    ];
+
+    const flockHeading = { x: 1, y: -0.25, angle: -0.25 };
+    const flockPlanes = FLOCK_SLOTS.map((slot, idx) => ({
+      ...slot,
+      x: width * 0.28 - idx * 36,
+      y: height * 0.34 + idx * 14,
+      angle: -0.25,
+      phase: idx * 1.15,
+      history: [],
+    }));
+
     const createNodes = (w, h) => {
       const targetCount = Math.min(96, Math.max(52, Math.round((w * h) / 13500)));
       return Array.from({ length: targetCount }, (_, i) => {
@@ -100,7 +119,7 @@ export function NeuralNetworkBackground() {
       return null;
     };
 
-    const drawFrame = () => {
+    const drawFrame = (now = performance.now()) => {
       ctx.clearRect(0, 0, width, height);
 
       const zoneRects = getVisibleZoneRects();
@@ -241,11 +260,160 @@ export function NeuralNetworkBackground() {
         ctx.fillStyle = `rgba(255, 255, 255, ${pointAlpha.toFixed(3)})`;
         ctx.fill();
       }
+
+      // Second background layer outside spacious neural zones:
+      // 1 orange lead origami plane + 5 crisp white follower planes chasing cursor
+      if (!reducedMotion) {
+        const t = now * 0.001;
+        const inNonNeuralPointer = pointer.active && !pointerZone && pointer.x >= 0 && pointer.y >= 0;
+        const anchorX = inNonNeuralPointer
+          ? pointer.x
+          : width * (0.5 + 0.32 * Math.sin(t * 0.36));
+        const anchorY = inNonNeuralPointer
+          ? pointer.y
+          : height * (0.48 + 0.26 * Math.cos(t * 0.27));
+
+        const lead = flockPlanes[0];
+        const toAnchorX = anchorX - lead.x;
+        const toAnchorY = anchorY - lead.y;
+        const anchorDist = Math.hypot(toAnchorX, toAnchorY);
+
+        if (anchorDist > 6) {
+          const nx = toAnchorX / anchorDist;
+          const ny = toAnchorY / anchorDist;
+          flockHeading.x += (nx - flockHeading.x) * 0.09;
+          flockHeading.y += (ny - flockHeading.y) * 0.09;
+          const mag = Math.hypot(flockHeading.x, flockHeading.y) || 1;
+          flockHeading.x /= mag;
+          flockHeading.y /= mag;
+          flockHeading.angle = Math.atan2(flockHeading.y, flockHeading.x);
+        }
+
+        const perpX = -flockHeading.y;
+        const perpY = flockHeading.x;
+
+        for (let i = 0; i < flockPlanes.length; i++) {
+          const p = flockPlanes[i];
+          const bobSide = Math.sin(t * 2.1 + p.phase) * 7;
+          const bobBack = Math.cos(t * 1.7 + p.phase) * 5;
+          const targetX = anchorX - flockHeading.x * (p.back + bobBack) + perpX * (p.side + bobSide);
+          const targetY = anchorY - flockHeading.y * (p.back + bobBack) + perpY * (p.side + bobSide);
+
+          const dx = targetX - p.x;
+          const dy = targetY - p.y;
+          const vx = dx * p.ease;
+          const vy = dy * p.ease;
+          p.x += vx;
+          p.y += vy;
+
+          const speed = Math.hypot(vx, vy);
+          const targetAngle =
+            speed > 0.22 ? Math.atan2(vy, vx) : flockHeading.angle;
+          let angleDiff = targetAngle - p.angle;
+          while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
+          while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
+          p.angle += angleDiff * 0.16;
+
+          if (p.trail) {
+            const tailDist = 110 * p.scale;
+            const tx = p.x - Math.cos(p.angle) * tailDist;
+            const ty = p.y - Math.sin(p.angle) * tailDist;
+            const last = p.history[p.history.length - 1];
+            if (!last || Math.hypot(tx - last.x, ty - last.y) >= 4) {
+              p.history.push({ x: tx, y: ty, born: now });
+            }
+            while (p.history.length > 0 && (now - p.history[0].born > 1250 || p.history.length > 26)) {
+              p.history.shift();
+            }
+          }
+        }
+
+        // Clip cleanly ONLY outside spacious neural zones
+        ctx.save();
+        ctx.beginPath();
+        ctx.rect(0, 0, width, height);
+        for (let i = 0; i < zoneRects.length; i++) {
+          const r = zoneRects[i];
+          ctx.rect(r.left, r.top, r.width, r.height);
+        }
+        ctx.clip("evenodd");
+
+        // Dashed contrails behind selected squadron planes
+        ctx.save();
+        ctx.setLineDash([4, 5]);
+        for (let i = 0; i < flockPlanes.length; i++) {
+          const p = flockPlanes[i];
+          if (!p.trail || p.history.length < 2) continue;
+          ctx.beginPath();
+          ctx.moveTo(p.history[0].x, p.history[0].y);
+          for (let k = 1; k < p.history.length; k++) {
+            ctx.lineTo(p.history[k].x, p.history[k].y);
+          }
+          ctx.strokeStyle = p.leader
+            ? "rgba(255, 138, 66, 0.52)"
+            : "rgba(219, 234, 254, 0.34)";
+          ctx.lineWidth = p.leader ? 1.4 : 1.1;
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Draw followers first, orange leader crisp on top
+        for (let i = flockPlanes.length - 1; i >= 0; i--) {
+          const p = flockPlanes[i];
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.scale(p.scale, p.scale);
+          ctx.translate(-180, -90);
+
+          const drawFacet = (pts, fillStyle, strokeStyle) => {
+            ctx.beginPath();
+            ctx.moveTo(pts[0][0], pts[0][1]);
+            for (let k = 1; k < pts.length; k++) ctx.lineTo(pts[k][0], pts[k][1]);
+            ctx.closePath();
+            ctx.fillStyle = fillStyle;
+            ctx.fill();
+            if (strokeStyle) {
+              ctx.lineJoin = "round";
+              ctx.lineWidth = 4;
+              ctx.strokeStyle = strokeStyle;
+              ctx.stroke();
+            }
+          };
+
+          if (p.leader) {
+            // Red-orange faceted leader origami plane
+            drawFacet([[350, 82], [28, 22], [92, 86]], "#FF7B2E", "rgba(255, 180, 125, 0.55)");
+            drawFacet([[350, 82], [92, 86], [72, 138]], "#A83606");
+            drawFacet([[350, 82], [72, 138], [118, 112]], "#E55312");
+            drawFacet([[350, 82], [118, 112], [10, 164]], "#FF9854");
+          } else {
+            // Crisp white & cool-blue folded paper follower planes
+            drawFacet([[350, 82], [28, 22], [92, 86]], "#EFF6FF", "rgba(255, 255, 255, 0.45)");
+            drawFacet([[350, 82], [92, 86], [72, 138]], "#8DA7D4");
+            drawFacet([[350, 82], [72, 138], [118, 112]], "#CBD9F2");
+            drawFacet([[350, 82], [118, 112], [10, 164]], "#FFFFFF");
+          }
+
+          // Sharp center fold spine
+          ctx.beginPath();
+          ctx.moveTo(92, 86);
+          ctx.lineTo(350, 82);
+          ctx.lineCap = "round";
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = p.leader ? "#FFF3E2" : "#FFFFFF";
+          ctx.stroke();
+
+          ctx.restore();
+        }
+
+        ctx.restore();
+      }
     };
 
     let rafId = 0;
-    const loop = () => {
-      drawFrame();
+    const loop = (now) => {
+      drawFrame(now);
       if (!reducedMotion) {
         rafId = requestAnimationFrame(loop);
       }
@@ -264,7 +432,7 @@ export function NeuralNetworkBackground() {
     const handleMotionChange = (e) => {
       reducedMotion = e.matches;
       cancelAnimationFrame(rafId);
-      drawFrame();
+      drawFrame(performance.now());
       if (!reducedMotion) {
         rafId = requestAnimationFrame(loop);
       }
@@ -277,7 +445,7 @@ export function NeuralNetworkBackground() {
       motionQuery.addEventListener("change", handleMotionChange);
     }
 
-    drawFrame();
+    drawFrame(performance.now());
     if (!reducedMotion) {
       rafId = requestAnimationFrame(loop);
     }

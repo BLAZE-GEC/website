@@ -1,12 +1,13 @@
 .b {
-  --bg: #07090F;
+  --bg: #071738;
   --tx: #EDE9E0;
   --or: #F26B1D;
   --bl: #7FA2F0;
-  --ln: #232B42;
+  --ln: #1B3366;
   --baton-navy: #042C71;
   --baton-orange: #F36B1C;
-  background: var(--bg);
+  background: radial-gradient(circle at 18% 12%, #0B2354 0%, #071738 48%, #05112B 100%);
+  background-color: var(--bg);
   position: relative;
   color: var(--tx);
   font-family: var(--font-fuse-body), 'Plus Jakarta Sans', sans-serif;
@@ -67,7 +68,7 @@
   align-items: center;
   padding: 18px 48px;
   border-bottom: 1px solid var(--ln);
-  background: rgba(7, 9, 15, 0.72);
+  background: rgba(6, 18, 46, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   gap: 24px;
@@ -143,11 +144,11 @@
 .b .baton-sponsor-card {
   border-radius: 12px;
   padding: 14px;
-  border: 1px solid rgba(4, 44, 113, 0.72);
+  border: 1px solid rgba(127, 162, 240, 0.34);
   background: linear-gradient(
     145deg,
-    rgba(4, 44, 113, 0.34) 0%,
-    rgba(12, 16, 25, 0.88) 100%
+    rgba(4, 44, 113, 0.52) 0%,
+    rgba(7, 23, 56, 0.9) 100%
   );
   box-shadow: 0 24px 60px rgba(4, 44, 113, 0.36);
   transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
@@ -513,12 +514,12 @@
   padding: 110px 48px;
   position: relative;
   overflow: hidden;
-  background: rgba(7, 9, 15, 0.8);
+  background: rgba(7, 23, 56, 0.78);
 }
 
 .b .cta,
 .b footer {
-  background: rgba(7, 9, 15, 0.8);
+  background: rgba(7, 23, 56, 0.78);
 }
 
 .b .sec > *:not(.art),
@@ -602,13 +603,13 @@
   padding: 28px 32px;
   border: 1px solid var(--ln);
   margin: 12px 0;
-  background: rgba(12, 16, 25, 0.55);
+  background: rgba(9, 29, 72, 0.56);
   transition: border-color 0.3s ease, background-color 0.3s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .b .cd:hover {
   border-color: rgba(242, 107, 29, 0.55);
-  background: #0F131E;
+  background: rgba(13, 39, 94, 0.78);
   transform: translateY(-2px);
 }
 
@@ -619,11 +620,11 @@
 
 .b .cd.on {
   border-color: var(--or);
-  background: #130E0B;
+  background: rgba(24, 26, 52, 0.85);
 }
 
 .b .cd.on:hover {
-  background: #1A120D;
+  background: rgba(30, 32, 64, 0.92);
 }
 
 .b .bar {
@@ -685,7 +686,7 @@
   grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--ln);
   margin-top: 44px;
-  background: rgba(12, 16, 25, 0.6);
+  background: rgba(8, 25, 62, 0.64);
 }
 
 .b .fc div {
@@ -1013,7 +1014,7 @@
   font-size: clamp(54px, 11vw, 176px);
   letter-spacing: -0.04em;
   color: transparent;
-  -webkit-text-stroke: 1.5px rgba(35, 43, 66, 0.85);
+  -webkit-text-stroke: 1.5px rgba(127, 162, 240, 0.24);
   white-space: nowrap;
   pointer-events: none;
   z-index: 1;

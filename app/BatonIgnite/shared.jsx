@@ -66,7 +66,7 @@ export const DEFAULT_TELEMETRY = {
   h: "--",
   m: "--",
   s: "--",
-  nodeColors: Array(6).fill("#07090F"),
+  nodeColors: Array(6).fill("#071738"),
 };
 
 export function computeTelemetry(now) {
@@ -89,7 +89,7 @@ export function computeTelemetry(now) {
 
   const ms = Math.max(MILESTONE_DATES[5] - now, 0);
   const nodeColors = MILESTONE_DATES.map((_, i) =>
-    i <= idx ? "#F26B1D" : "#07090F"
+    i <= idx ? "#F26B1D" : "#071738"
   );
 
   return {

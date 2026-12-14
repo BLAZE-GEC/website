@@ -20,7 +20,7 @@ export default function BatonIgniteComingSoonPage() {
 
   useEffect(() => {
     const prevBg = document.body.style.backgroundColor;
-    document.body.style.backgroundColor = "#07090F";
+    document.body.style.backgroundColor = "#071738";
 
     const update = () => setTelemetry(computeTelemetry(new Date()));
     update();
@@ -87,7 +87,7 @@ export default function BatonIgniteComingSoonPage() {
             transition={{ duration: 0.65, ease: EASE }}
             style={{
               width: "min(680px, 100%)",
-              background: "rgba(7, 9, 15, 0.84)",
+              background: "rgba(7, 23, 56, 0.84)",
               border: "1px solid var(--ln)",
               padding: "clamp(32px, 5vw, 56px)",
               textAlign: "center",

@@ -55,6 +55,7 @@ export default function BatonIgniteComingSoonPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Baton Systems"
+                className="baton-plate baton-plate--nav"
               >
                 <img
                   src="/assets/baton-ignite/baton-systems-logo.png"

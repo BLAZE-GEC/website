@@ -10,9 +10,9 @@
   background-color: var(--bg);
   position: relative;
   color: var(--tx);
-  font-family: var(--font-fuse-body), 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  line-height: 1.65;
+  font-family: var(--font-fuse-body), 'Barlow', sans-serif;
+  font-size: 16px;
+  line-height: 1.62;
   overflow-x: clip;
   min-height: 100vh;
 }
@@ -34,12 +34,20 @@
 .b h1,
 .b h2,
 .b .y {
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   margin: 0;
   line-height: 1.02;
-  letter-spacing: -.035em;
+  letter-spacing: -.02em;
   color: var(--tx);
+}
+
+.b .y.editorial-quote {
+  font-family: var(--font-fuse-editorial), 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.08;
 }
 
 .b a {
@@ -345,11 +353,11 @@
 .b .hero-year {
   position: relative;
   display: inline-block;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: clamp(28px, 4vw, 52px);
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.015em;
   color: var(--tx);
   animation: yearGlitchBase 3s linear infinite;
 }
@@ -514,12 +522,12 @@
   padding: 110px 48px;
   position: relative;
   overflow: hidden;
-  background: rgba(7, 23, 56, 0.78);
+  background: rgba(7, 23, 56, 0.66);
 }
 
 .b .cta,
 .b footer {
-  background: rgba(7, 23, 56, 0.78);
+  background: rgba(7, 23, 56, 0.66);
 }
 
 .b .sec > *:not(.art),
@@ -578,7 +586,7 @@
   transform-origin: center center;
   z-index: 3;
   pointer-events: none;
-  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.6));
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.26));
 }
 
 .b .fz .nd {
@@ -642,10 +650,10 @@
 }
 
 .b .bar span {
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: 40px;
-  letter-spacing: -.03em;
+  letter-spacing: -.015em;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -705,10 +713,10 @@
 
 .b .fc b {
   display: block;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: 25px;
-  letter-spacing: -.03em;
+  letter-spacing: -.015em;
   line-height: 1.15;
   margin-top: 6px;
   font-variant-numeric: tabular-nums;
@@ -738,13 +746,13 @@
 
 .b .cdn b {
   display: block;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: 36px;
   line-height: 1.05;
   margin-bottom: 4px;
   color: var(--tx);
-  letter-spacing: -.04em;
+  letter-spacing: -.02em;
   font-variant-numeric: tabular-nums;
 }
 
@@ -819,10 +827,10 @@
 
 .b .rl b {
   display: block;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: 18px;
-  letter-spacing: -.02em;
+  letter-spacing: -.01em;
   line-height: 1.2;
 }
 
@@ -864,10 +872,10 @@
 
 .b .stp b {
   display: block;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: 28px;
-  letter-spacing: -.03em;
+  letter-spacing: -.015em;
   margin: 12px 0 8px;
   line-height: 1.15;
 }
@@ -1009,10 +1017,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-fuse-display), 'Space Grotesk', sans-serif;
+  font-family: var(--font-fuse-display), 'Chakra Petch', sans-serif;
   font-weight: 700;
   font-size: clamp(54px, 11vw, 176px);
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
   color: transparent;
   -webkit-text-stroke: 1.5px rgba(127, 162, 240, 0.24);
   white-space: nowrap;
@@ -1027,7 +1035,7 @@
   pointer-events: none;
   z-index: 2;
   will-change: transform;
-  filter: drop-shadow(0 24px 32px rgba(0, 0, 0, 0.72));
+  filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.22));
 }
 
 .b .giant-plane-svg {
@@ -1127,10 +1135,24 @@
   .b .nv nav {
     order: 3;
     width: 100%;
-    gap: 22px;
+    gap: 12px;
+    justify-content: space-between;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
     overflow-x: auto;
+    scrollbar-width: none;
     white-space: nowrap;
-    padding-bottom: 4px;
+    padding-bottom: 2px;
+  }
+  .b .nv nav::-webkit-scrollbar {
+    display: none;
+  }
+  .b .bar {
+    height: 72px;
+    padding: 0 18px;
+  }
+  .b .bar span {
+    font-size: 26px;
   }
   .b .sec {
     padding: 64px 20px;

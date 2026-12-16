@@ -155,10 +155,27 @@ export const TIMELINE_ITEMS = [
   {
     date: "17 – 18 JAN",
     title: "Ignition",
-    body: "Day 1 (17 Jan): live challenge announcement and hackathon begins. Day 2 (18 Jan): build, final presentations, evaluation and prizes.",
+    body: [
+      "Day 1 (17 Jan): live challenge announcement and hackathon begins.",
+      "Day 2 (18 Jan): build, final presentations, evaluation and prizes.",
+    ],
     side: "right",
     active: true,
   },
+];
+
+export const CONTACT_EMAILS = [
+  "batonignite@gmail.com",
+  "Baton_ignite@batonsystems.com",
+];
+
+export const CONTACT_PEOPLE = [
+  { role: "Convenor", name: "Naveen P Suresh", phone: "9846851957" },
+  { role: "Joint Convenor", name: "Pooja Deependran", phone: "8714169436" },
+  { role: "Program Head", name: "Diya D", phone: "7902695940" },
+  { role: "Manager", name: "Harinanda V", phone: "9895413060" },
+  { role: "Enquiries", name: "Nile", phone: "85901 27205" },
+  { role: "Enquiries", name: "Fathima Rania", phone: "85909 70805" },
 ];
 
 export const FLIGHT_RULES = [

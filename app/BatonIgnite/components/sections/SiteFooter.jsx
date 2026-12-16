@@ -3,6 +3,8 @@
 import { motion } from "framer-motion";
 import {
   BATON_SYSTEMS_URL,
+  CONTACT_EMAILS,
+  CONTACT_PEOPLE,
   FOOTER_WORDMARK_LETTERS,
   MOTION_EASE,
   SCROLL_VIEWPORT,
@@ -32,7 +34,7 @@ export function SiteFooter() {
         className="ft"
         style={{
           display: "grid",
-          gridTemplateColumns: "1.35fr 1.05fr 0.95fr 0.95fr 0.9fr",
+          gridTemplateColumns: "1.15fr 0.95fr 1.65fr 0.75fr 0.9fr",
           gap: 32,
           alignItems: "start",
         }}
@@ -71,12 +73,31 @@ export function SiteFooter() {
           </a>
         </div>
 
-        <div>
-          <span className="lb">CONTACT</span>
-          <br />
-          [CONTACT EMAIL]
-          <br />
-          [PHONE]
+        <div id="contact">
+          <span className="lb">CONTACT US</span>
+          <div className="ft-contact-list">
+            {CONTACT_PEOPLE.map((person) => (
+              <div key={person.phone} className="ft-contact-row">
+                <div>
+                  <span className="ft-contact-role">{person.role}</span>
+                  <span className="ft-contact-name">{person.name}</span>
+                </div>
+                <a
+                  href={`tel:+91${person.phone.replace(/\s+/g, "")}`}
+                  className="ft-contact-phone"
+                >
+                  {person.phone}
+                </a>
+              </div>
+            ))}
+          </div>
+          <div className="ft-contact-emails">
+            {CONTACT_EMAILS.map((email) => (
+              <a key={email} href={`mailto:${email}`}>
+                {email}
+              </a>
+            ))}
+          </div>
         </div>
 
         <div id="register">

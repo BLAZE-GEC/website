@@ -88,6 +88,7 @@ export function TimelineSection() {
         </motion.div>
 
         {TIMELINE_ITEMS.map((item) => {
+          const lines = Array.isArray(item.body) ? item.body : [item.body];
           const card = (
             <motion.div
               className={item.active ? "cd on" : "cd"}
@@ -107,7 +108,12 @@ export function TimelineSection() {
                 {item.date}
               </div>
               <div className="y">{item.title}</div>
-              {item.body}
+              {lines.map((line, lineIdx) => (
+                <Fragment key={lineIdx}>
+                  {lineIdx > 0 && <br />}
+                  {line}
+                </Fragment>
+              ))}
             </motion.div>
           );
           const node = (

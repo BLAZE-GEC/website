@@ -100,7 +100,7 @@ export function HeroSection({
               color: "#D8D3C7",
             }}
           >
-            A two-day AI and ML hackathon for 3rd and 4th year students from every
+            A two-day AI and ML (Finance) hackathon for 3rd and 4th year students from every
             branch. Send in a proposal, make the top 20, then solve a live challenge
             at the Grand Finale.
           </motion.p>
@@ -161,7 +161,9 @@ export function HeroSection({
             >
               {telemetry.phase}
             </div>
-            <div style={{ color: "#C9C4B8" }}>{telemetry.phaseNote}</div>
+            <div style={{ color: "#C9C4B8", whiteSpace: "pre-line" }}>
+              {telemetry.phaseNote}
+            </div>
             <div
               style={{
                 borderTop: "1px solid var(--ln)",

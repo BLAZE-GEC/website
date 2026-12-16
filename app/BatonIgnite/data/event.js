@@ -21,58 +21,67 @@ export const NAV_LINKS = [
 ];
 
 export const MILESTONE_DATES = [
-  "2026-12-15",
-  "2026-12-26",
-  "2026-12-27",
-  "2027-01-02",
-  "2027-01-10",
-  "2027-01-17",
-].map((date) => new Date(`${date}T00:00:00+05:30`));
+  "2026-12-16T00:00:00+05:30",
+  "2026-12-26T00:00:00+05:30",
+  "2026-12-27T16:00:00+05:30",
+  "2027-01-03T23:59:00+05:30",
+  "2027-01-11T00:00:00+05:30",
+  "2027-01-17T00:00:00+05:30",
+].map((date) => new Date(date));
 
 export const MILESTONE_NAMES = [
   "Outreach begins",
-  "Problem statement",
-  "Bootcamp + proposals open",
+  "BootCamp with Baton Systems experts",
+  "BootCamp with Baton Systems experts",
   "Proposals close",
   "Top 20 announced",
   "Grand Finale",
 ];
 
 export const PHASE_COPY = [
-  ["Opening soon", "Announcements start 15 December. Start forming your team."],
+  [
+    "Opening soon",
+    "Announcements start 17 December. Gather 2 to 5 teammates. Register yourself — 3rd and 4th year (any stream).",
+  ],
   [
     "Outreach and team forming",
-    "Gather 3 to 5 teammates. The problem statement arrives 26 December.",
+    "Gather 2 to 5 teammates.\nRegister yourself — 3rd and 4th year (any stream).",
   ],
   [
-    "Problem statement released",
-    "Bootcamp with Baton Systems experts follows on 27 December.",
+    "Registration closed · Bootcamp ahead",
+    "BootCamp with Baton Systems experts takes place 27 December (4:00–5:00 PM).",
   ],
-  ["Proposals are open", "Submit your project proposal before 2 January."],
+  [
+    "Proposals are open",
+    "Submit your initial AI/ML Finance proposal before 3 January.",
+  ],
   [
     "Experts are evaluating",
-    "Proposals are under review. Top 20 announced 10 January.",
+    "Proposals are under review (4–10 Jan). Top 20 announced 11 January.",
   ],
   [
     "Finalists announced",
-    "Top 20 teams are preparing for the Grand Finale.",
+    "Top 20 teams are in final coordination and preparation for the Grand Finale.",
   ],
-  ["Grand Finale is live", "Live challenge, build, demo and prizes."],
+  [
+    "Grand Finale is live",
+    "Live challenge, solution development, final presentations and prizes.",
+  ],
 ];
 
 export const QUICK_FACTS = [
   { label: "GRAND FINALE", value: "17–18 Jan 2027" },
-  { label: "TEAM SIZE", value: "3–5 members" },
+  { label: "TEAM SIZE", value: "2–5 members" },
   { label: "FINALISTS", value: "Top 20 teams" },
   { label: "TOP PRIZE", value: "₹30,000", highlight: true },
 ];
 
 export const ROUTE_STOPS = [
-  { title: "Outreach", date: "15 DEC" },
-  { title: "Problem statement", date: "26 DEC" },
+  { title: "Outreach", date: "17 DEC" },
+  { title: "Registration closes", date: "26 DEC" },
   { title: "Bootcamp + proposals open", date: "27 DEC" },
-  { title: "Proposals close", date: "2 JAN" },
-  { title: "Top 20 announced", date: "10 JAN" },
+  { title: "Proposals close", date: "3 JAN" },
+  { title: "Top 20 announced", date: "11 JAN" },
   { title: "Grand Finale", date: "17–18 JAN" },
 ];
 
@@ -80,55 +89,73 @@ export const STEPS = [
   {
     num: "1",
     title: "Form your team",
-    body: "3 to 5 members, any branch, 3rd or 4th year.",
+    body: ["2–5 members, all branches, 3rd & 4th year."],
   },
   {
     num: "2",
     title: "Send a proposal",
-    body: "Idea, problem, solution and the AI/ML angle. No prototype needed.",
+    body: [
+      "Develop a proposal for a Finance AI/ML use case.",
+      "No prototype needed.",
+    ],
   },
   {
     num: "3",
     title: "Make the top 20",
-    body: "Experts from Baton Systems shortlist. Finalists get a live challenge.",
+    body: [
+      "Jury from Baton Systems shortlist.",
+      "Finalists get a live challenge.",
+    ],
   },
 ];
 
 export const TIMELINE_ITEMS = [
   {
-    date: "15 – 25 DEC",
+    date: "17 – 26 DEC",
     title: "Announcement",
-    body: "Publicity and student outreach across campuses.",
+    body: "Event announcement, publicity, student outreach and registration across campuses.",
     side: "left",
   },
   {
     date: "26 DEC",
-    title: "Problem statement",
-    body: "Baton emails it to every registered team.",
+    title: "Registration closes",
+    body: "Final day for student teams to complete registration before the bootcamp.",
     side: "right",
   },
   {
-    date: "27 DEC",
+    date: "27 DEC · 4 – 5 PM",
     title: "Expert bootcamp",
-    body: "Baton Systems experts explain the brief, take your questions and set expectations.",
+    body: "Baton Systems experts explain Finance stream requirements, submission guidelines, expectations, and host Q&A.",
     side: "left",
   },
   {
-    date: "27 DEC – 2 JAN",
+    date: "27 DEC – 3 JAN",
     title: "Proposals in",
-    body: "Idea, problem, solution and the AI/ML angle. No prototype required.",
+    body: "Submission of initial AI/ML Finance-related project proposals. No prototype required.",
     side: "right",
   },
   {
-    date: "3 – 10 JAN",
-    title: "Evaluation, then top 20",
-    body: "Experts shortlist on quality, innovation and technical potential.",
+    date: "4 – 10 JAN",
+    title: "Evaluation",
+    body: "Evaluation of submitted proposals by Baton Systems experts.",
+    side: "left",
+  },
+  {
+    date: "11 JAN",
+    title: "Top 20 announced",
+    body: "Announcement of the top 20 shortlisted teams advancing to the finale.",
+    side: "right",
+  },
+  {
+    date: "11 – 16 JAN",
+    title: "Finale preparation",
+    body: "Final coordination and preparation ahead of the Grand Finale.",
     side: "left",
   },
   {
     date: "17 – 18 JAN",
     title: "Ignition",
-    body: "Day 1: live challenge announced. Day 2: build, present, evaluation, prizes.",
+    body: "Day 1 (17 Jan): live challenge announcement and hackathon begins. Day 2 (18 Jan): build, final presentations, evaluation and prizes.",
     side: "right",
     active: true,
   },

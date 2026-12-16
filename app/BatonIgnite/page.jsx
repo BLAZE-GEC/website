@@ -119,8 +119,8 @@ export default function BatonIgniteComingSoonPage() {
               }}
             >
               Ideator Club GECT × Baton Systems present a two-day AI &amp; ML
-              hackathon. Full mission brief, timeline, and registrations are
-              launching shortly.
+              (Finance) hackathon. Full mission brief, timeline, and
+              registrations are launching shortly.
             </p>
 
             <div

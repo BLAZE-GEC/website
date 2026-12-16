@@ -164,10 +164,7 @@ export const TIMELINE_ITEMS = [
   },
 ];
 
-export const CONTACT_EMAILS = [
-  "batonignite@gmail.com",
-  "Baton_ignite@batonsystems.com",
-];
+export const CONTACT_EMAILS = ["baton-ignite@batonsystems.com"];
 
 export const CONTACT_PEOPLE = [
   { role: "Convenor", name: "Naveen P Suresh", phone: "9846851957" },

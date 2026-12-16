@@ -2,9 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
-import { OrigamiPlaneMark } from "./FuseArtwork";
-
-const EASE = [0.22, 1, 0.36, 1];
+import { MOTION_EASE } from "../data/event";
+import { OrigamiPlaneMark } from "./artwork/BrandMarks";
 
 export function BatonIgniteLoader({ onReveal }) {
   const [done, setDone] = useState(false);
@@ -79,7 +78,6 @@ export function BatonIgniteLoader({ onReveal }) {
         overflow: "hidden",
       }}
     >
-      {/* Solid `#07090F` curtain clipped away from left to right behind the plane */}
       <motion.div
         style={{
           position: "absolute",
@@ -108,7 +106,7 @@ export function BatonIgniteLoader({ onReveal }) {
             alt="Ideator"
             initial={{ opacity: 0, x: -20, scale: 0.94 }}
             animate={{ opacity: 1, x: 0, scale: 1 }}
-            transition={{ duration: 0.48, delay: 0.06, ease: EASE }}
+            transition={{ duration: 0.48, delay: 0.06, ease: MOTION_EASE }}
             style={{
               height: "clamp(84px, 11vw, 132px)",
               width: "auto",
@@ -119,7 +117,7 @@ export function BatonIgniteLoader({ onReveal }) {
           <motion.span
             initial={{ opacity: 0, scale: 0.35, rotate: -45 }}
             animate={{ opacity: 1, scale: 1, rotate: 0 }}
-            transition={{ duration: 0.38, delay: 0.38, ease: EASE }}
+            transition={{ duration: 0.38, delay: 0.38, ease: MOTION_EASE }}
             style={{
               fontFamily: "var(--font-fuse-display), 'Chakra Petch', sans-serif",
               fontSize: "clamp(28px, 3.8vw, 44px)",
@@ -135,7 +133,7 @@ export function BatonIgniteLoader({ onReveal }) {
           <motion.div
             initial={{ opacity: 0, x: 22 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.48, delay: 0.62, ease: EASE }}
+            transition={{ duration: 0.48, delay: 0.62, ease: MOTION_EASE }}
             style={{
               background: "linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%)",
               padding: "14px 26px",
@@ -162,7 +160,7 @@ export function BatonIgniteLoader({ onReveal }) {
         <motion.div
           initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.42, delay: 0.84, ease: EASE }}
+          transition={{ duration: 0.42, delay: 0.84, ease: MOTION_EASE }}
           style={{
             marginTop: 28,
             fontFamily: "var(--font-fuse-mono), 'JetBrains Mono', monospace",
@@ -176,7 +174,6 @@ export function BatonIgniteLoader({ onReveal }) {
         </motion.div>
       </motion.div>
 
-      {/* Crisp vertical slipstream beam along the advancing wipe edge */}
       <motion.div
         style={{
           position: "absolute",
@@ -193,7 +190,6 @@ export function BatonIgniteLoader({ onReveal }) {
         }}
       />
 
-      {/* Transparent white-line origami plane slicing left-to-right across the screen */}
       <motion.div
         style={{
           position: "absolute",

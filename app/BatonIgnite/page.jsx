@@ -1,40 +1,24 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { MotionConfig, motion } from "framer-motion";
-import "./fuse.css";
-import {
-  BATON_SYSTEMS_URL,
-  CountdownUnit,
-  DEFAULT_TELEMETRY,
-  SocialLinksRow,
-  computeTelemetry,
-} from "./shared";
-import { NeuralNetworkBackground } from "./NeuralBackground";
-
-const EASE = [0.22, 1, 0.36, 1];
+import "./styles/baton-ignite.css";
+import { MOTION_EASE } from "./data/event";
+import { useEventTelemetry } from "./hooks/useTelemetry";
+import { BatonBadge } from "./components/BatonBadge";
+import { CountdownUnit } from "./components/CountdownUnit";
+import { NeuralNetworkBackground } from "./components/NeuralBackground";
+import { SocialLinksRow } from "./components/SocialLinksRow";
 
 export default function BatonIgniteComingSoonPage() {
-  const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
-
-  useEffect(() => {
-    const prevBg = document.body.style.backgroundColor;
-    document.body.style.backgroundColor = "#071738";
-
-    const update = () => setTelemetry(computeTelemetry(new Date()));
-    update();
-    const timer = setInterval(update, 1000);
-
-    return () => {
-      clearInterval(timer);
-      document.body.style.backgroundColor = prevBg;
-    };
-  }, []);
+  const telemetry = useEventTelemetry();
 
   return (
     <MotionConfig reducedMotion="user">
       <div className="b">
+        <a href="#main-content" className="skip-link">
+          SKIP TO CONTENT
+        </a>
         <NeuralNetworkBackground />
 
         <header className="nv">
@@ -50,19 +34,7 @@ export default function BatonIgniteComingSoonPage() {
               <span className="nv-collab-x" aria-hidden="true">
                 ×
               </span>
-              <a
-                href={BATON_SYSTEMS_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Baton Systems"
-                className="baton-plate baton-plate--nav"
-              >
-                <img
-                  src="/assets/baton-ignite/baton-systems-logo.png"
-                  alt="Baton Systems"
-                  className="nv-collab-baton"
-                />
-              </a>
+              <BatonBadge variant="nav" />
             </div>
           </div>
 
@@ -72,6 +44,7 @@ export default function BatonIgniteComingSoonPage() {
         </header>
 
         <main
+          id="main-content"
           className="cs-neural"
           style={{
             minHeight: "calc(100vh - 93px)",
@@ -84,7 +57,7 @@ export default function BatonIgniteComingSoonPage() {
           <motion.section
             initial={{ opacity: 0, y: 22 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE }}
+            transition={{ duration: 0.65, ease: MOTION_EASE }}
             style={{
               width: "min(680px, 100%)",
               background: "rgba(7, 23, 56, 0.84)",
@@ -120,11 +93,11 @@ export default function BatonIgniteComingSoonPage() {
               className="hero-year-row"
               style={{ justifyContent: "center", marginTop: 8 }}
             >
-              <span className="hero-year-rule" />
-              <span className="hero-year hero-year-glitch" data-text="2027">
+              <span className="hero-year-rule" aria-hidden="true" />
+              <span className="hero-year" data-text="2027">
                 2027
               </span>
-              <span className="hero-year-rule" />
+              <span className="hero-year-rule" aria-hidden="true" />
             </div>
 
             <h1

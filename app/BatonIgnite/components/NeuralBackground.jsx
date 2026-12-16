@@ -1,16 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-const NEURAL_LINE_PALETTE = [
-  { r: 168, g: 85, b: 247 }, // #A855F7 electric purple
-  { r: 157, g: 78, b: 221 }, // #9D4EDD purple
-  { r: 139, g: 92, b: 246 }, // #8B5CF6 deep violet
-  { r: 192, g: 132, b: 252 }, // #C084FC lavender
-  { r: 168, g: 85, b: 247 },
-  { r: 127, g: 162, b: 240 }, // #7FA2F0 baton ice blue
-  { r: 242, g: 107, b: 29 }, // #F26B1D ignite orange accent
-];
+import { FLOCK_SLOTS, NEURAL_LINE_PALETTE } from "../data/artwork";
 
 export function NeuralNetworkBackground() {
   const canvasRef = useRef(null);
@@ -40,15 +31,6 @@ export function NeuralNetworkBackground() {
       active: false,
       activeZoneEnergy: 0,
     };
-
-    const FLOCK_SLOTS = [
-      { back: 46, side: 0, scale: 0.084, ease: 0.095, leader: true, trail: true },
-      { back: 78, side: -28, scale: 0.072, ease: 0.078, leader: false, trail: false },
-      { back: 94, side: 26, scale: 0.076, ease: 0.072, leader: false, trail: true },
-      { back: 122, side: -10, scale: 0.074, ease: 0.062, leader: false, trail: false },
-      { back: 146, side: -38, scale: 0.066, ease: 0.054, leader: false, trail: false },
-      { back: 160, side: 20, scale: 0.068, ease: 0.048, leader: false, trail: true },
-    ];
 
     const flockHeading = { x: 1, y: -0.25, angle: -0.25 };
     const flockPlanes = FLOCK_SLOTS.map((slot, idx) => ({
@@ -133,7 +115,8 @@ export function NeuralNetworkBackground() {
           pointer.x += (pointer.targetX - pointer.x) * 0.18;
           pointer.y += (pointer.targetY - pointer.y) * 0.18;
         }
-        pointer.activeZoneEnergy += ((pointerZone ? 1 : 0) - pointer.activeZoneEnergy) * 0.1;
+        pointer.activeZoneEnergy +=
+          ((pointerZone ? 1 : 0) - pointer.activeZoneEnergy) * 0.1;
       } else {
         pointer.activeZoneEnergy = 0;
       }
@@ -178,7 +161,6 @@ export function NeuralNetworkBackground() {
 
       const nodeZones = nodes.map((n) => getZoneAt(n.x, n.y, zoneRects));
 
-      // Neural lines: purple primary + baton blue & orange accents
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
         const aZone = nodeZones[i];
@@ -203,12 +185,11 @@ export function NeuralNetworkBackground() {
             cursorBoost = near * motionPower;
           }
 
-          const baseAlpha = bothSpacious
-            ? 0.44
-            : inSpacious
-              ? 0.28
-              : 0.16;
-          const alpha = Math.min(0.78, proximity * baseAlpha + cursorBoost * proximity * 0.34);
+          const baseAlpha = bothSpacious ? 0.44 : inSpacious ? 0.28 : 0.16;
+          const alpha = Math.min(
+            0.78,
+            proximity * baseAlpha + cursorBoost * proximity * 0.34
+          );
 
           const mr = Math.round((a.tone.r + b.tone.r) * 0.5);
           const mg = Math.round((a.tone.g + b.tone.g) * 0.5);
@@ -223,7 +204,6 @@ export function NeuralNetworkBackground() {
         }
       }
 
-      // Direct cursor filaments in spacious zones without radial glow
       if (!reducedMotion && motionPower > 0.02 && activeRect) {
         for (let i = 0; i < nodes.length; i++) {
           const n = nodes[i];
@@ -234,13 +214,14 @@ export function NeuralNetworkBackground() {
           ctx.beginPath();
           ctx.moveTo(pointer.x, pointer.y);
           ctx.lineTo(n.x, n.y);
-          ctx.strokeStyle = `rgba(${n.tone.r}, ${n.tone.g}, ${n.tone.b}, ${(p * 0.55).toFixed(3)})`;
+          ctx.strokeStyle = `rgba(${n.tone.r}, ${n.tone.g}, ${n.tone.b}, ${(
+            p * 0.55
+          ).toFixed(3)})`;
           ctx.lineWidth = 0.9 + p * 0.7;
           ctx.stroke();
         }
       }
 
-      // Crisp white neural points
       for (let i = 0; i < nodes.length; i++) {
         const n = nodes[i];
         const inSpacious = Boolean(nodeZones[i]);
@@ -261,11 +242,11 @@ export function NeuralNetworkBackground() {
         ctx.fill();
       }
 
-      // Second background layer outside spacious neural zones:
-      // 1 orange lead origami plane + 5 crisp white follower planes chasing cursor
+      // Clipped outside spacious neural zones: orange lead plane + 5 white follower planes
       if (!reducedMotion) {
         const t = now * 0.001;
-        const inNonNeuralPointer = pointer.active && !pointerZone && pointer.x >= 0 && pointer.y >= 0;
+        const inNonNeuralPointer =
+          pointer.active && !pointerZone && pointer.x >= 0 && pointer.y >= 0;
         const anchorX = inNonNeuralPointer
           ? pointer.x
           : width * (0.5 + 0.32 * Math.sin(t * 0.36));
@@ -296,8 +277,10 @@ export function NeuralNetworkBackground() {
           const p = flockPlanes[i];
           const bobSide = Math.sin(t * 2.1 + p.phase) * 7;
           const bobBack = Math.cos(t * 1.7 + p.phase) * 5;
-          const targetX = anchorX - flockHeading.x * (p.back + bobBack) + perpX * (p.side + bobSide);
-          const targetY = anchorY - flockHeading.y * (p.back + bobBack) + perpY * (p.side + bobSide);
+          const targetX =
+            anchorX - flockHeading.x * (p.back + bobBack) + perpX * (p.side + bobSide);
+          const targetY =
+            anchorY - flockHeading.y * (p.back + bobBack) + perpY * (p.side + bobSide);
 
           const dx = targetX - p.x;
           const dy = targetY - p.y;
@@ -322,13 +305,15 @@ export function NeuralNetworkBackground() {
             if (!last || Math.hypot(tx - last.x, ty - last.y) >= 4) {
               p.history.push({ x: tx, y: ty, born: now });
             }
-            while (p.history.length > 0 && (now - p.history[0].born > 1250 || p.history.length > 26)) {
+            while (
+              p.history.length > 0 &&
+              (now - p.history[0].born > 1250 || p.history.length > 26)
+            ) {
               p.history.shift();
             }
           }
         }
 
-        // Clip cleanly ONLY outside spacious neural zones
         ctx.save();
         ctx.beginPath();
         ctx.rect(0, 0, width, height);
@@ -338,7 +323,6 @@ export function NeuralNetworkBackground() {
         }
         ctx.clip("evenodd");
 
-        // Dashed contrails behind selected squadron planes
         ctx.save();
         ctx.setLineDash([4, 5]);
         for (let i = 0; i < flockPlanes.length; i++) {
@@ -357,7 +341,6 @@ export function NeuralNetworkBackground() {
         }
         ctx.restore();
 
-        // Draw followers first, orange leader crisp on top
         for (let i = flockPlanes.length - 1; i >= 0; i--) {
           const p = flockPlanes[i];
           ctx.save();
@@ -382,20 +365,75 @@ export function NeuralNetworkBackground() {
           };
 
           if (p.leader) {
-            // Red-orange faceted leader origami plane
-            drawFacet([[350, 82], [28, 22], [92, 86]], "#FF7B2E", "rgba(255, 180, 125, 0.55)");
-            drawFacet([[350, 82], [92, 86], [72, 138]], "#A83606");
-            drawFacet([[350, 82], [72, 138], [118, 112]], "#E55312");
-            drawFacet([[350, 82], [118, 112], [10, 164]], "#FF9854");
+            drawFacet(
+              [
+                [350, 82],
+                [28, 22],
+                [92, 86],
+              ],
+              "#FF7B2E",
+              "rgba(255, 180, 125, 0.55)"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [92, 86],
+                [72, 138],
+              ],
+              "#A83606"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [72, 138],
+                [118, 112],
+              ],
+              "#E55312"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [118, 112],
+                [10, 164],
+              ],
+              "#FF9854"
+            );
           } else {
-            // Crisp white & cool-blue folded paper follower planes
-            drawFacet([[350, 82], [28, 22], [92, 86]], "#EFF6FF", "rgba(255, 255, 255, 0.45)");
-            drawFacet([[350, 82], [92, 86], [72, 138]], "#8DA7D4");
-            drawFacet([[350, 82], [72, 138], [118, 112]], "#CBD9F2");
-            drawFacet([[350, 82], [118, 112], [10, 164]], "#FFFFFF");
+            drawFacet(
+              [
+                [350, 82],
+                [28, 22],
+                [92, 86],
+              ],
+              "#EFF6FF",
+              "rgba(255, 255, 255, 0.45)"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [92, 86],
+                [72, 138],
+              ],
+              "#8DA7D4"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [72, 138],
+                [118, 112],
+              ],
+              "#CBD9F2"
+            );
+            drawFacet(
+              [
+                [350, 82],
+                [118, 112],
+                [10, 164],
+              ],
+              "#FFFFFF"
+            );
           }
 
-          // Sharp center fold spine
           ctx.beginPath();
           ctx.moveTo(92, 86);
           ctx.lineTo(350, 82);

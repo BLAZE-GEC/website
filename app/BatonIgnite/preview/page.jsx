@@ -1,4 +1,4 @@
-import BatonIgniteFullPage from "../BatonIgniteFullPage";
+import BatonIgniteFullPage from "../components/BatonIgniteFullPage";
 
 export const metadata = {
   title: "Baton Ignite 2027 (Preview) — AI & ML Hackathon | Ideator GECT",

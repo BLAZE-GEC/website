@@ -17,6 +17,30 @@
   min-height: 100vh;
 }
 
+.b .skip-link {
+  position: fixed;
+  top: -120px;
+  left: 16px;
+  z-index: 120;
+  padding: 10px 18px;
+  background: var(--or);
+  color: #0b0b0b;
+  font-family: var(--font-fuse-mono), 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.b .skip-link:focus {
+  top: 16px;
+}
+
+.b a:focus-visible,
+.b button:focus-visible {
+  outline: 2px solid var(--or);
+  outline-offset: 3px;
+}
+
 .b .neural-bg {
   position: fixed;
   inset: 0;
@@ -530,16 +554,10 @@
   background: rgba(7, 23, 56, 0.66);
 }
 
-.b .sec > *:not(.art),
-.b .cta > *:not(.art) {
+.b .sec > *,
+.b .cta > * {
   position: relative;
   z-index: 1;
-}
-
-.b .art {
-  position: absolute;
-  pointer-events: none;
-  z-index: 0;
 }
 
 .b .lb {
@@ -880,7 +898,6 @@
   line-height: 1.15;
 }
 
-/* Art & animations */
 .b .dr {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -905,30 +922,6 @@
   to { transform: rotate(360deg); }
 }
 
-.b .mv {
-  animation: mvd 1.2s linear infinite;
-}
-
-@keyframes mvd {
-  to { stroke-dashoffset: -24; }
-}
-
-.b .em {
-  position: absolute;
-  bottom: -12px;
-  width: 7px;
-  height: 7px;
-  background: #F26B1D;
-  opacity: 0;
-  animation: rise 9s linear infinite;
-}
-
-@keyframes rise {
-  0% { opacity: 0; transform: translateY(0) rotate(45deg); }
-  12% { opacity: .85; }
-  100% { opacity: 0; transform: translateY(-780px) rotate(225deg); }
-}
-
 .b .bd {
   height: 320px;
   position: relative;
@@ -945,7 +938,13 @@
 }
 
 .b .bd .em {
-  animation-name: rise2;
+  position: absolute;
+  bottom: -12px;
+  width: 7px;
+  height: 7px;
+  background: #F26B1D;
+  opacity: 0;
+  animation: rise2 9s linear infinite;
 }
 
 @keyframes rise2 {
@@ -1059,10 +1058,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .b .art *,
   .b .bd *,
   .b .dr,
-  .b .mv,
   .b .em,
   .b .cm,
   .b .cmh,
@@ -1149,7 +1146,7 @@
   }
   .b .bar {
     height: 72px;
-    padding: 0 18px;
+    padding: 0 16px;
   }
   .b .bar span {
     font-size: 26px;
@@ -1197,13 +1194,6 @@
   }
   .b .cd .y {
     font-size: 28px;
-  }
-  .b .bar {
-    height: 72px;
-    padding: 0 16px;
-  }
-  .b .bar span {
-    font-size: 26px;
   }
   .b .bd {
     height: 200px;

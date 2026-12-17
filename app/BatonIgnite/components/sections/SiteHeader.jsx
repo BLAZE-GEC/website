@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { MOTION_EASE, NAV_LINKS } from "../../data/event";
+import { MOTION_EASE, NAV_LINKS, REGISTER_URL } from "../../data/event";
 import { BatonBadge } from "../BatonBadge";
 
 export function SiteHeader({ isDocked }) {
@@ -59,7 +59,12 @@ export function SiteHeader({ isDocked }) {
         ))}
       </nav>
 
-      <a href="#register" className="btn">
+      <a
+        href={REGISTER_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn"
+      >
         REGISTER
       </a>
     </header>

@@ -1,7 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MOTION_EASE, QUICK_FACTS, SCROLL_VIEWPORT } from "../../data/event";
+import {
+  MOTION_EASE,
+  QUICK_FACTS,
+  REGISTER_URL,
+  SCROLL_VIEWPORT,
+} from "../../data/event";
 import { BatonBadge } from "../BatonBadge";
 import { CountdownUnit } from "../CountdownUnit";
 import { HeroLogoEffects } from "../artwork/BrandMarks";
@@ -100,9 +105,9 @@ export function HeroSection({
               color: "#D8D3C7",
             }}
           >
-            A two-day AI and ML (Finance) hackathon for 3rd and 4th year students from every
-            branch. Send in a proposal, make the top 20, then solve a live challenge
-            at the Grand Finale.
+            A two-day AI and ML (Finance) hackathon for final-year BE, BTech,
+            BCA, MCA &amp; MTech students from any stream. Send in a proposal,
+            make the top 20, then solve a live challenge at the Grand Finale.
           </motion.p>
 
           <motion.div
@@ -116,7 +121,12 @@ export function HeroSection({
               marginTop: 36,
             }}
           >
-            <a href="#register" className="btn">
+            <a
+              href={REGISTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn"
+            >
               REGISTER YOUR TEAM <span className="arrow">→</span>
             </a>
             <a href="#fuse" className="btn btn-ghost">

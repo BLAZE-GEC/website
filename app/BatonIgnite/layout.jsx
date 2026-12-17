@@ -33,7 +33,7 @@ const monoFont = JetBrains_Mono({
 export const metadata = {
   title: "Baton Ignite 2027 — AI & ML Hackathon | Ideator GECT",
   description:
-    "Baton Ignite 2027 is a two-day Artificial Intelligence and Machine Learning hackathon for 3rd and 4th year students organized by Ideator Club, GECT, sponsored by Baton Systems.",
+    "Baton Ignite 2027 is a two-day Artificial Intelligence and Machine Learning hackathon for final-year BE, BTech, BCA, MCA, and MTech students organized by Ideator Club, GECT, sponsored by Baton Systems.",
   keywords: [
     "Baton Ignite",
     "Baton Ignite 2027",

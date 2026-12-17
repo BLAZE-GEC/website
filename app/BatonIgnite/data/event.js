@@ -2,6 +2,8 @@ export const MOTION_EASE = [0.22, 1, 0.36, 1];
 export const SCROLL_VIEWPORT = { once: true, amount: 0.2 };
 
 export const BATON_SYSTEMS_URL = "https://batonsystems.com";
+export const REGISTER_URL =
+  "https://unstop.com/o/dk0BqRJ?lb=useDI17l&utm_medium=Share&utm_source=competitions&utm_campaign=Fhnadrqx86309";
 const BATON_INSTAGRAM_URL =
   "https://www.instagram.com/baton__ignite?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==";
 const IDEATOR_INSTAGRAM_URL =
@@ -41,11 +43,11 @@ export const MILESTONE_NAMES = [
 export const PHASE_COPY = [
   [
     "Opening soon",
-    "Announcements start 17 December. Gather 2 to 5 teammates. Register yourself — 3rd and 4th year (any stream).",
+    "Announcements start 17 December. Gather 2 to 5 teammates. Final-year BE/BTech/BCA/MCA/MTech students (any stream).",
   ],
   [
     "Outreach and team forming",
-    "Gather 2 to 5 teammates.\nRegister yourself — 3rd and 4th year (any stream).",
+    "Gather 2 to 5 teammates.\nFinal-year BE/BTech/BCA/MCA/MTech (any stream).",
   ],
   [
     "Registration closed · Bootcamp ahead",
@@ -89,7 +91,7 @@ export const STEPS = [
   {
     num: "1",
     title: "Form your team",
-    body: ["2–5 members, all branches, 3rd & 4th year."],
+    body: ["2–5 members, final-year BE / BTech / BCA / MCA / MTech (any stream)."],
   },
   {
     num: "2",
@@ -176,6 +178,10 @@ export const CONTACT_PEOPLE = [
 ];
 
 export const FLIGHT_RULES = [
+  {
+    label: "ELIGIBILITY",
+    body: "Open to final-year students from BE, BTech, BCA, MCA, and MTech programmes (any stream or branch), primarily across Kerala and Tamil Nadu.",
+  },
   {
     label: "PROPOSAL",
     body: "Required only for shortlisting. It is separate from the finale challenge, so the idea you pitch is not the problem you solve.",

@@ -13,6 +13,14 @@ import MerchTile from "@/components/MerchTile";
 // Hero slides — using real club photos already in /public/assests
 const heroSlides = [
   {
+    img: "/assets/baton/poster-bg.jpg",
+    title: "BATON IGNITE 2027 — Live Now!",
+    desc: "Ideator GECT × Baton Systems present an AI & Machine Learning Hackathon. Grand Finale: 17–18 Jan 2027 • ₹55,000 Prize Pool • Free Registration.",
+    cta: "REGISTER NOW",
+    href: "/BatonIgnite",
+    imgClassName: "object-cover object-[50%_65%]",
+  },
+  {
     img: "/assests/matrix_poster.jpeg",
     title: "Matrix 2026: Ideate, Build, Innovate",
     desc: "Join Ideator's flagship hackathon Matrix",
@@ -99,7 +107,7 @@ function BatonPosterSlide() {
           BATON IGNITE <span className="text-[#FF8C4B]">2027</span>
         </h2>
         <p className="text-xs text-white/80 mt-2">
-          ₹85,000 Prize Pool • Baton Systems Recruitment Track
+          ₹55,000 Prize Pool • Baton Systems Recruitment Track
         </p>
         <span className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-[#040B1A] text-xs font-bold group-hover:bg-[#38BDF8] transition-colors">
           Explore Event →
@@ -206,10 +214,10 @@ function UpcomingSlideshowTile() {
       <div className="absolute bottom-0 left-0 w-full bg-accent overflow-hidden py-2 z-10">
         <div className="ticker-track">
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • LIVE NOW •&nbsp;
           </span>
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • LIVE NOW •&nbsp;
           </span>
         </div>
       </div>
@@ -282,7 +290,13 @@ export default function Home() {
                   transform: `translateX(${(i - slide) * 100}%)`,
                 }}
               >
-                <Image src={s.img} alt={s.title} fill priority={i === 0} className="object-cover" />
+                <Image
+                  src={s.img}
+                  alt={s.title}
+                  fill
+                  priority={i === 0}
+                  className={s.imgClassName || "object-cover"}
+                />
 
                 <div
                   className="absolute bottom-0 left-0 right-0 px-4 py-3 md:px-6 md:py-4"

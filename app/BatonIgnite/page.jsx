@@ -14,6 +14,8 @@ import {
 import { NeuralNetworkBackground } from "./NeuralBackground";
 
 const EASE = [0.22, 1, 0.36, 1];
+const REGISTER_URL = "https://ignite.batonsystems.com/";
+const BROCHURE_URL = "/assets/baton-ignite/BATON-IGNITE-BROCHURE-2027.pdf";
 
 export default function BatonIgniteComingSoonPage() {
   const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
@@ -105,7 +107,7 @@ export default function BatonIgniteComingSoonPage() {
                 marginBottom: 24,
               }}
             >
-              <span className="live-dot" /> COMING SOON
+              <span className="live-dot" /> LIVE NOW
             </div>
 
             <div style={{ maxWidth: 340, margin: "0 auto 14px" }}>
@@ -134,21 +136,112 @@ export default function BatonIgniteComingSoonPage() {
                 lineHeight: 1.08,
               }}
             >
-              The fuse is almost lit.
+              The Hackathon is Live Now!
             </h1>
 
             <p
               style={{
                 color: "#C9C4B8",
-                maxWidth: 480,
+                maxWidth: 520,
                 margin: "16px auto 0",
                 fontSize: 16,
               }}
             >
-              Ideator Club GECT × Baton Systems present a two-day AI &amp; ML
-              hackathon. Full mission brief, timeline, and registrations are
-              launching shortly.
+              <strong style={{ color: "var(--tx)", fontWeight: 600 }}>
+                BATON IGNITE 2027
+              </strong>{" "}
+              – AI &amp; Machine Learning Hackathon
+              <br />
+              Ideator GECT × Baton Systems
             </p>
+
+            <div
+              style={{
+                marginTop: 28,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <a
+                href={REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Scan here to register for Baton Ignite 2027"
+                style={{
+                  display: "inline-block",
+                  background: "#FFFFFF",
+                  padding: 8,
+                  borderRadius: 6,
+                  border: "1px solid var(--ln)",
+                  boxShadow: "0 12px 30px rgba(4, 44, 113, 0.42)",
+                }}
+              >
+                <img
+                  src="/assets/baton-ignite/register-qr.svg"
+                  alt="Registration QR code for Baton Ignite 2027"
+                  width={176}
+                  height={176}
+                  style={{
+                    display: "block",
+                    width: "min(176px, 56vw)",
+                    height: "auto",
+                  }}
+                />
+              </a>
+
+              <div className="lb" style={{ color: "var(--tx)" }}>
+                Scan here to register
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "center",
+                  gap: 12,
+                  marginTop: 8,
+                  width: "100%",
+                }}
+              >
+                <a
+                  href={REGISTER_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn"
+                  style={{ justifyContent: "center" }}
+                >
+                  Register Now{" "}
+                  <span className="arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+                <a
+                  href={BROCHURE_URL}
+                  download="BATON-IGNITE-BROCHURE-2027.pdf"
+                  className="btn btn-ghost"
+                  style={{ justifyContent: "center" }}
+                >
+                  <svg
+                    aria-hidden="true"
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="7 10 12 15 17 10" />
+                    <line x1="12" y1="15" x2="12" y2="3" />
+                  </svg>
+                  Download Brochure
+                </a>
+              </div>
+            </div>
 
             <div
               style={{

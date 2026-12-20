@@ -6,8 +6,12 @@ import { MotionConfig, motion } from "framer-motion";
 import "./fuse.css";
 import {
   BATON_SYSTEMS_URL,
+  BROCHURE_URL,
   CountdownUnit,
   DEFAULT_TELEMETRY,
+  OFFICIAL_SITE_URL,
+  QR_CODE_URL,
+  REGISTER_URL,
   SocialLinksRow,
   computeTelemetry,
 } from "./shared";
@@ -15,7 +19,7 @@ import { NeuralNetworkBackground } from "./NeuralBackground";
 
 const EASE = [0.22, 1, 0.36, 1];
 
-export default function BatonIgniteComingSoonPage() {
+export default function BatonIgniteLivePortalPage() {
   const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
 
   useEffect(() => {
@@ -105,7 +109,7 @@ export default function BatonIgniteComingSoonPage() {
                 marginBottom: 24,
               }}
             >
-              <span className="live-dot" /> COMING SOON
+              <span className="live-dot" /> HACKATHON IS LIVE
             </div>
 
             <div style={{ maxWidth: 340, margin: "0 auto 14px" }}>
@@ -134,21 +138,129 @@ export default function BatonIgniteComingSoonPage() {
                 lineHeight: 1.08,
               }}
             >
-              The fuse is almost lit.
+              The fuse is lit.
             </h1>
 
             <p
               style={{
                 color: "#C9C4B8",
-                maxWidth: 480,
+                maxWidth: 520,
                 margin: "16px auto 0",
                 fontSize: 16,
               }}
             >
               Ideator Club GECT × Baton Systems present a two-day AI &amp; ML
-              hackathon. Full mission brief, timeline, and registrations are
-              launching shortly.
+              (Finance) hackathon for final-year BE, BTech, BCA, MCA &amp;
+              MTech students (any stream). Registrations are now live.
             </p>
+
+            <div
+              style={{
+                display: "flex",
+                flexWrap: "wrap",
+                justifyContent: "center",
+                gap: 14,
+                marginTop: 30,
+              }}
+            >
+              <a
+                href={OFFICIAL_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn"
+              >
+                VISIT OFFICIAL SITE <span className="arrow">↗</span>
+              </a>
+              <a
+                href={REGISTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost"
+              >
+                REGISTER ON UNSTOP <span className="arrow">→</span>
+              </a>
+              <a
+                href={BROCHURE_URL}
+                download="BATON IGNITE BROCHURE 2027.pdf"
+                className="btn btn-ghost"
+              >
+                DOWNLOAD BROCHURE <span className="arrow">↓</span>
+              </a>
+            </div>
+
+            <div className="live-portal-card">
+              <a
+                href={OFFICIAL_SITE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="live-portal-qr-frame"
+                title="Scan or click to open ignite.batonsystems.com"
+              >
+                <img
+                  src={QR_CODE_URL}
+                  alt="Baton Ignite 2027 registration QR code"
+                  width={132}
+                  height={132}
+                />
+              </a>
+
+              <div>
+                <div className="lb" style={{ color: "var(--or)" }}>
+                  SCAN TO VISIT · FREE REGISTRATION
+                </div>
+                <div
+                  className="y"
+                  style={{ fontSize: 22, marginTop: 6, color: "#FFFFFF" }}
+                >
+                  Official Portal &amp; Brochure
+                </div>
+                <p
+                  style={{
+                    color: "#C9C4B8",
+                    fontSize: 13.5,
+                    lineHeight: 1.55,
+                    marginTop: 8,
+                  }}
+                >
+                  Scan the QR code from the official brochure to open{" "}
+                  <strong style={{ color: "#FFFFFF" }}>
+                    ignite.batonsystems.com
+                  </strong>
+                  , or grab the complete 2027 event brochure PDF.
+                </p>
+                <div className="live-portal-actions">
+                  <a
+                    href={BROCHURE_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="m"
+                    style={{
+                      fontSize: 11,
+                      letterSpacing: "0.14em",
+                      color: "#FF8F5E",
+                      textDecoration: "underline",
+                      textUnderlineOffset: 4,
+                    }}
+                  >
+                    VIEW BROCHURE PDF ↗
+                  </a>
+                  <a
+                    href={BROCHURE_URL}
+                    download="BATON IGNITE BROCHURE 2027.pdf"
+                    className="m"
+                    style={{
+                      fontSize: 11,
+                      letterSpacing: "0.14em",
+                      color: "#FFFFFF",
+                      textDecoration: "underline",
+                      textUnderlineOffset: 4,
+                    }}
+                  >
+                    DOWNLOAD PDF ↓
+                  </a>
+                </div>
+              </div>
+            </div>
 
             <div
               style={{

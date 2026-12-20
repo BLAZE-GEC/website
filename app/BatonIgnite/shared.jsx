@@ -5,6 +5,11 @@ import { AnimatePresence, motion } from "framer-motion";
 const EASE = [0.22, 1, 0.36, 1];
 
 export const BATON_SYSTEMS_URL = "https://batonsystems.com";
+export const OFFICIAL_SITE_URL = "https://ignite.batonsystems.com";
+export const BROCHURE_URL = "/assets/baton-ignite/baton-ignite-brochure-2027.pdf";
+export const QR_CODE_URL = "/assets/baton-ignite/baton-ignite-qr.svg";
+export const REGISTER_URL =
+  "https://unstop.com/o/dk0BqRJ?lb=useDI17l&utm_medium=Share&utm_source=competitions&utm_campaign=Fhnadrqx86309";
 const INSTAGRAM_URL =
   "https://www.instagram.com/baton__ignite?utm_source=ig_web_button_share_sheet&evlk=ZDNlZDc0MzIxNw==";
 const IDEATOR_INSTAGRAM_URL =
@@ -17,43 +22,52 @@ export const SOCIAL_LINKS = [
 ];
 
 export const MILESTONE_DATES = [
-  "2026-12-15",
-  "2026-12-26",
-  "2026-12-27",
-  "2027-01-02",
-  "2027-01-10",
-  "2027-01-17",
-].map((d) => new Date(`${d}T00:00:00+05:30`));
+  "2026-12-16T00:00:00+05:30",
+  "2026-12-26T00:00:00+05:30",
+  "2026-12-27T16:00:00+05:30",
+  "2027-01-03T23:59:00+05:30",
+  "2027-01-11T00:00:00+05:30",
+  "2027-01-17T00:00:00+05:30",
+].map((d) => new Date(d));
 
 export const MILESTONE_NAMES = [
   "Outreach begins",
-  "Problem statement",
-  "Bootcamp + proposals open",
+  "BootCamp with Baton Systems experts",
+  "BootCamp with Baton Systems experts",
   "Proposals close",
   "Top 20 announced",
   "Grand Finale",
 ];
 
 export const PHASE_COPY = [
-  ["Opening soon", "Announcements start 15 December. Start forming your team."],
+  [
+    "Opening soon",
+    "Announcements start 17 December. Gather 2 to 5 teammates. Final-year BE/BTech/BCA/MCA/MTech students (any stream).",
+  ],
   [
     "Outreach and team forming",
-    "Gather 3 to 5 teammates. The problem statement arrives 26 December.",
+    "Gather 2 to 5 teammates.\nFinal-year BE/BTech/BCA/MCA/MTech (any stream).",
   ],
   [
-    "Problem statement released",
-    "Bootcamp with Baton Systems experts follows on 27 December.",
+    "Registration closed · Bootcamp ahead",
+    "BootCamp with Baton Systems experts takes place 27 December (4:00–5:00 PM).",
   ],
-  ["Proposals are open", "Submit your project proposal before 2 January."],
+  [
+    "Proposals are open",
+    "Submit your initial AI/ML Finance proposal before 3 January.",
+  ],
   [
     "Experts are evaluating",
-    "Proposals are under review. Top 20 announced 10 January.",
+    "Proposals are under review (4–10 Jan). Top 20 announced 11 January.",
   ],
   [
     "Finalists announced",
-    "Top 20 teams are preparing for the Grand Finale.",
+    "Top 20 teams are in final coordination and preparation for the Grand Finale.",
   ],
-  ["Grand Finale is live", "Live challenge, build, demo and prizes."],
+  [
+    "Grand Finale is live",
+    "Live challenge, solution development, final presentations and prizes.",
+  ],
 ];
 
 export const DEFAULT_TELEMETRY = {

@@ -2,6 +2,9 @@ export const MOTION_EASE = [0.22, 1, 0.36, 1];
 export const SCROLL_VIEWPORT = { once: true, amount: 0.2 };
 
 export const BATON_SYSTEMS_URL = "https://batonsystems.com";
+export const OFFICIAL_SITE_URL = "https://ignite.batonsystems.com";
+export const BROCHURE_URL = "/assets/baton-ignite/baton-ignite-brochure-2027.pdf";
+export const QR_CODE_URL = "/assets/baton-ignite/baton-ignite-qr.svg";
 export const REGISTER_URL =
   "https://unstop.com/o/dk0BqRJ?lb=useDI17l&utm_medium=Share&utm_source=competitions&utm_campaign=Fhnadrqx86309";
 const BATON_INSTAGRAM_URL =

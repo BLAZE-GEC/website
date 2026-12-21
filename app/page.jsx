@@ -52,20 +52,21 @@ function BatonPosterSlide() {
   return (
     <Link
       href="/BatonIgnite"
-      className="relative w-full h-full flex flex-col justify-between p-5 pb-12 bg-[#040B1A] text-white group overflow-hidden"
+      className="relative w-full h-full flex flex-col justify-between p-5 pb-12 bg-[#071738] text-white group overflow-hidden"
     >
-      {/* Official Generated Poster Backdrop */}
+      {/* Baton Ignite Logo Backdrop */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_46%,rgba(37,99,235,0.24),rgba(242,107,29,0.14)_48%,transparent_76%)]" />
       <Image
-        src="/assets/baton/poster-bg.jpg"
-        alt="Baton Ignite 2027 Poster"
+        src="/assets/baton-ignite/baton-ignite-logo.png"
+        alt="Baton Ignite 2027 Logo"
         fill
-        className="object-cover transition-transform duration-700 group-hover:scale-105"
+        className="object-contain p-7 opacity-40 scale-105 transition-transform duration-700 group-hover:scale-110"
       />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#040B1A]/90 via-[#040B1A]/35 to-[#040B1A]/85" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#040B1A]/75 via-[#071738]/45 to-[#040B1A]/90" />
 
       {/* Top co-branded logos */}
       <div className="relative z-10 flex items-center justify-between gap-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-sm">
           <Image
             src="/assests/ideator_white.png"
             alt="Ideator Club"
@@ -73,36 +74,38 @@ function BatonPosterSlide() {
             height={20}
             className="h-4 w-auto object-contain"
           />
-          <span className="text-white/50 text-[10px]">×</span>
-          <Image
-            src="/assets/baton/baton-white-color.png"
-            alt="Baton Systems"
-            width={70}
-            height={20}
-            className="h-4 w-auto object-contain"
-          />
+          <span className="text-white/60 text-[10px]">×</span>
+          <span className="inline-flex items-center bg-white rounded px-1.5 py-0.5">
+            <Image
+              src="/assets/baton-ignite/baton-systems-logo.png"
+              alt="Baton Systems"
+              width={64}
+              height={18}
+              className="h-3.5 w-auto object-contain"
+            />
+          </span>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F46A25] text-white shadow">
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F26B1D] text-white shadow">
           17–18 Jan 2027
         </span>
       </div>
 
       {/* Center poster headline */}
       <div className="relative z-10 my-auto text-center px-2">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#38BDF8] mb-1">
-          AI &amp; Machine Learning Hackathon
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7FA2F0] mb-1 drop-shadow">
+          AI &amp; ML (Finance) Hackathon • Live
         </span>
         <h2
           className="font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-tight"
-          style={{ color: "#ffffff", textShadow: "0 2px 12px rgba(0,0,0,0.45)" }}
+          style={{ color: "#ffffff", textShadow: "0 2px 14px rgba(0,0,0,0.65)" }}
         >
-          BATON IGNITE <span className="text-[#FF8C4B]">2027</span>
+          BATON IGNITE <span className="text-[#F26B1D]">2027</span>
         </h2>
-        <p className="text-xs text-white/80 mt-2">
-          ₹85,000 Prize Pool • Baton Systems Recruitment Track
+        <p className="text-xs text-white/90 font-medium mt-2 max-w-[290px] mx-auto leading-relaxed drop-shadow">
+          ₹55,000 Prize Pool • Final-Year BE/BTech/BCA/MCA/MTech
         </p>
-        <span className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-[#040B1A] text-xs font-bold group-hover:bg-[#38BDF8] transition-colors">
-          Explore Event →
+        <span className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-[#071738] text-xs font-bold group-hover:bg-[#F26B1D] group-hover:text-white transition-colors shadow">
+          Explore &amp; Register →
         </span>
       </div>
     </Link>
@@ -206,10 +209,10 @@ function UpcomingSlideshowTile() {
       <div className="absolute bottom-0 left-0 w-full bg-accent overflow-hidden py-2 z-10">
         <div className="ticker-track">
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATIONS LIVE •&nbsp;
           </span>
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • 17–18 JAN 2027 • COMING SOON •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATIONS LIVE •&nbsp;
           </span>
         </div>
       </div>
@@ -372,7 +375,7 @@ export default function Home() {
         </RevealOnScroll>
 
         {/* RIGHT COLUMN — Events, Gallery, Newsletter */}
-        <RevealOnScroll delay={0.15} className="flex flex-col gap-8">
+        <RevealOnScroll delay={0.15} className="flex flex-col gap-8 min-w-0 w-full">
 
           {/* Upcoming Events Sliding Widget */}
           <UpcomingSlideshowTile />

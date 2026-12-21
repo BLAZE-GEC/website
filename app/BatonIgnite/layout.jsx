@@ -33,7 +33,34 @@ const monoFont = JetBrains_Mono({
 export const metadata = {
   title: "Baton Ignite 2027 — AI & ML Hackathon | Ideator GECT",
   description:
-    "Baton Ignite 2027 is a two-day Artificial Intelligence and Machine Learning hackathon for 3rd and 4th year students organized by Ideator Club, GECT, sponsored by Baton Systems.",
+    "Baton Ignite 2027 is a two-day Artificial Intelligence and Machine Learning hackathon for final-year BE, BTech, BCA, MCA, and MTech students organized by Ideator Club, GECT, sponsored by Baton Systems.",
+  keywords: [
+    "Baton Ignite",
+    "Baton Ignite 2027",
+    "AI ML Hackathon",
+    "Ideator GECT",
+    "Baton Systems",
+    "GEC Thrissur",
+  ],
+  openGraph: {
+    title: "Baton Ignite 2027 — AI & ML Hackathon | Ideator GECT",
+    description:
+      "Two-day AI and ML hackathon presented by Ideator Club GECT and sponsored by Baton Systems.",
+    type: "website",
+    images: [
+      {
+        url: "/assets/baton-ignite/baton-ignite-logo.png",
+        alt: "Baton Ignite 2027",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Baton Ignite 2027 — AI & ML Hackathon | Ideator GECT",
+    description:
+      "Two-day AI and ML hackathon presented by Ideator Club GECT and sponsored by Baton Systems.",
+    images: ["/assets/baton-ignite/baton-ignite-logo.png"],
+  },
 };
 
 export default function BatonIgniteLayout({ children }) {

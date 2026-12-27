@@ -214,7 +214,7 @@ export function HeroSection({
                 paddingTop: 20,
               }}
             >
-              <div className="lb">GRAND FINALE STARTS IN</div>
+              <div className="lb">{telemetry.countdownLabel}</div>
               <div className="cdn">
                 <CountdownUnit value={telemetry.d} label="DAYS" />
                 <CountdownUnit value={telemetry.h} label="HOURS" />

@@ -86,7 +86,7 @@ function BatonPosterSlide() {
           </span>
         </div>
         <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F26B1D] text-white shadow">
-          17–18 Jan 2027
+          REG. TILL 30 DEC
         </span>
       </div>
 
@@ -209,10 +209,10 @@ function UpcomingSlideshowTile() {
       <div className="absolute bottom-0 left-0 w-full bg-accent overflow-hidden py-2 z-10">
         <div className="ticker-track">
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATIONS LIVE •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION EXTENDED TILL 30 DEC •&nbsp;
           </span>
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATIONS LIVE •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION EXTENDED TILL 30 DEC •&nbsp;
           </span>
         </div>
       </div>

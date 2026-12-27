@@ -31,11 +31,28 @@ export function HeroSection({
         <div>
           <motion.div
             className="lb"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: "8px 14px",
+            }}
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: MOTION_EASE }}
           >
-            AI &amp; ML HACKATHON
+            <span>AI &amp; ML HACKATHON</span>
+            <span
+              style={{
+                color: "var(--or)",
+                border: "1px solid rgba(242, 107, 29, 0.55)",
+                background: "rgba(242, 107, 29, 0.12)",
+                padding: "4px 10px",
+                borderRadius: 4,
+              }}
+            >
+              REGISTRATION EXTENDED TILL 30 DEC 2026 · FREE REGISTRATION
+            </span>
           </motion.div>
 
           <h1 className="sr-only-h1">Baton Ignite 2027</h1>

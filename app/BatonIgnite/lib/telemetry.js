@@ -42,15 +42,24 @@ export function computeTelemetry(now) {
     idx <= activeIdx ? "#F26B1D" : "#071738"
   );
 
+  const nextMilestone = MILESTONE_DATES[nextIdx];
+  const isSameDay =
+    nextMilestone &&
+    nextMilestone.getFullYear() === now.getFullYear() &&
+    nextMilestone.getMonth() === now.getMonth() &&
+    nextMilestone.getDate() === now.getDate();
+
   return {
     phase: PHASE_COPY[nextIdx][0],
     phaseNote: PHASE_COPY[nextIdx][1],
     next: nextIdx < MILESTONE_DATES.length ? MILESTONE_NAMES[nextIdx] : "See you there",
     nextIn:
       nextIdx < MILESTONE_DATES.length
-        ? daysLeft <= 1
-          ? "tomorrow"
-          : `in ${daysLeft} days`
+        ? isSameDay
+          ? "today"
+          : daysLeft <= 1
+            ? "tomorrow"
+            : `in ${daysLeft} days`
         : "today",
     pct: `calc((100% - 16.66%) * ${fraction.toFixed(3)})`,
     d: String(Math.floor(remainingMs / msPerDay)).padStart(2, "0"),

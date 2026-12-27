@@ -27,8 +27,8 @@ export const NAV_LINKS = [
 
 export const MILESTONE_DATES = [
   "2026-12-16T00:00:00+05:30",
-  "2026-12-26T00:00:00+05:30",
   "2026-12-27T16:00:00+05:30",
+  "2026-12-30T23:59:00+05:30",
   "2027-01-03T23:59:00+05:30",
   "2027-01-11T00:00:00+05:30",
   "2027-01-17T00:00:00+05:30",
@@ -37,7 +37,7 @@ export const MILESTONE_DATES = [
 export const MILESTONE_NAMES = [
   "Outreach begins",
   "BootCamp with Baton Systems experts",
-  "BootCamp with Baton Systems experts",
+  "Registration closes (Extended)",
   "Proposals close",
   "Top 20 announced",
   "Grand Finale",
@@ -49,12 +49,12 @@ export const PHASE_COPY = [
     "Announcements start 17 December. Gather 2 to 5 teammates. Final-year BE/BTech/BCA/MCA/MTech students (any stream).",
   ],
   [
-    "Outreach and team forming",
-    "Gather 2 to 5 teammates.\nFinal-year BE/BTech/BCA/MCA/MTech (any stream).",
+    "Registration Extended · Open",
+    "Free registration extended till 30 December 2026.\nExpert BootCamp with Baton Systems today (27 Dec, 4:00–5:00 PM).",
   ],
   [
-    "Registration closed · Bootcamp ahead",
-    "BootCamp with Baton Systems experts takes place 27 December (4:00–5:00 PM).",
+    "Registration Extended · Open",
+    "Free registration extended till 30 December 2026.\nGather 2 to 5 teammates and submit your proposal before 3 January.",
   ],
   [
     "Proposals are open",
@@ -83,8 +83,8 @@ export const QUICK_FACTS = [
 
 export const ROUTE_STOPS = [
   { title: "Outreach", date: "17 DEC" },
-  { title: "Registration closes", date: "26 DEC" },
   { title: "Bootcamp + proposals open", date: "27 DEC" },
+  { title: "Registration closes (Extended)", date: "30 DEC" },
   { title: "Proposals close", date: "3 JAN" },
   { title: "Top 20 announced", date: "11 JAN" },
   { title: "Grand Finale", date: "17–18 JAN" },
@@ -116,21 +116,21 @@ export const STEPS = [
 
 export const TIMELINE_ITEMS = [
   {
-    date: "17 – 26 DEC",
-    title: "Announcement",
-    body: "Event announcement, publicity, student outreach and registration across campuses.",
+    date: "17 – 30 DEC",
+    title: "Announcement & Registration",
+    body: "Event announcement, publicity, student outreach and free registration across campuses (extended till 30 Dec).",
     side: "left",
-  },
-  {
-    date: "26 DEC",
-    title: "Registration closes",
-    body: "Final day for student teams to complete registration before the bootcamp.",
-    side: "right",
   },
   {
     date: "27 DEC · 4 – 5 PM",
     title: "Expert bootcamp",
     body: "Baton Systems experts explain Finance stream requirements, submission guidelines, expectations, and host Q&A.",
+    side: "right",
+  },
+  {
+    date: "30 DEC",
+    title: "Registration closes (Extended)",
+    body: "Extended final deadline for student teams to complete free registration.",
     side: "left",
   },
   {

@@ -85,15 +85,15 @@ function BatonPosterSlide() {
             />
           </span>
         </div>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#F26B1D] text-white shadow">
-          REG. TILL 30 DEC
+        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white shadow">
+          REG. CLOSED
         </span>
       </div>
 
       {/* Center poster headline */}
       <div className="relative z-10 my-auto text-center px-2">
         <span className="block text-[10px] font-semibold uppercase tracking-[0.22em] text-[#7FA2F0] mb-1 drop-shadow">
-          AI &amp; ML (Finance) Hackathon • Live
+          AI &amp; ML (Finance) Hackathon • Reg. Closed
         </span>
         <h2
           className="font-heading text-2xl sm:text-3xl font-bold tracking-tight leading-tight"
@@ -105,7 +105,7 @@ function BatonPosterSlide() {
           ₹55,000 Prize Pool • Final-Year BE/BTech/BCA/MCA/MTech
         </p>
         <span className="inline-flex items-center gap-1.5 mt-3 px-4 py-1.5 rounded-full bg-white text-[#071738] text-xs font-bold group-hover:bg-[#F26B1D] group-hover:text-white transition-colors shadow">
-          Explore &amp; Register →
+          View Details →
         </span>
       </div>
     </Link>
@@ -209,10 +209,10 @@ function UpcomingSlideshowTile() {
       <div className="absolute bottom-0 left-0 w-full bg-accent overflow-hidden py-2 z-10">
         <div className="ticker-track">
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION EXTENDED TILL 30 DEC •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION CLOSED •&nbsp;
           </span>
           <span className="ticker-text">
-            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION EXTENDED TILL 30 DEC •&nbsp;
+            ● BATON IGNITE 2027 • AI &amp; ML HACKATHON • ₹55,000 PRIZE POOL • REGISTRATION CLOSED •&nbsp;
           </span>
         </div>
       </div>

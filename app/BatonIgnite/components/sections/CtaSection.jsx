@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MOTION_EASE, REGISTER_URL, SCROLL_VIEWPORT } from "../../data/event";
+import { MOTION_EASE, SCROLL_VIEWPORT } from "../../data/event";
 import { FlameCtaMark } from "../artwork/BrandMarks";
 
 export function CtaSection() {
@@ -29,15 +29,14 @@ export function CtaSection() {
           <br />
           the fuse.
         </div>
-        <a
-          href={REGISTER_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn"
+        <button
+          type="button"
+          disabled
+          className="btn btn-disabled"
           style={{ marginTop: 40 }}
         >
-          REGISTER YOUR TEAM <span className="arrow">→</span>
-        </a>
+          REGISTRATION CLOSED
+        </button>
       </motion.div>
       <FlameCtaMark />
     </section>

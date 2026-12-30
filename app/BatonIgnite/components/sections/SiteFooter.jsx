@@ -7,7 +7,6 @@ import {
   CONTACT_PEOPLE,
   FOOTER_WORDMARK_LETTERS,
   MOTION_EASE,
-  REGISTER_URL,
   SCROLL_VIEWPORT,
 } from "../../data/event";
 import { BatonBadge } from "../BatonBadge";
@@ -102,16 +101,9 @@ export function SiteFooter() {
         </div>
 
         <div id="register">
-          <span className="lb">REGISTER</span>
+          <span className="lb">REGISTRATION</span>
           <br />
-          <a
-            href={REGISTER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{ textDecoration: "underline" }}
-          >
-            Register on Unstop ↗
-          </a>
+          <span style={{ color: "#C9C4B8" }}>Closed on 30 Dec 2026</span>
         </div>
 
         <div>

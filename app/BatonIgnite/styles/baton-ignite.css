@@ -314,6 +314,18 @@
   box-shadow: none;
 }
 
+.b .btn-disabled,
+.b .btn-disabled:hover,
+.b .btn-disabled:active {
+  background: rgba(27, 51, 102, 0.65);
+  color: #C9C4B8;
+  border: 1px solid rgba(127, 162, 240, 0.34);
+  cursor: not-allowed;
+  opacity: 0.85;
+  transform: none;
+  box-shadow: none;
+}
+
 .b .sr-only-h1 {
   position: absolute;
   width: 1px;

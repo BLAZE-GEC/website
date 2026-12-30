@@ -1,12 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import {
-  MOTION_EASE,
-  QUICK_FACTS,
-  REGISTER_URL,
-  SCROLL_VIEWPORT,
-} from "../../data/event";
+import { MOTION_EASE, QUICK_FACTS, SCROLL_VIEWPORT } from "../../data/event";
 import { BatonBadge } from "../BatonBadge";
 import { CountdownUnit } from "../CountdownUnit";
 import { HeroLogoEffects } from "../artwork/BrandMarks";
@@ -44,14 +39,14 @@ export function HeroSection({
             <span>AI &amp; ML HACKATHON</span>
             <span
               style={{
-                color: "var(--or)",
-                border: "1px solid rgba(242, 107, 29, 0.55)",
-                background: "rgba(242, 107, 29, 0.12)",
+                color: "#C9C4B8",
+                border: "1px solid rgba(127, 162, 240, 0.35)",
+                background: "rgba(27, 51, 102, 0.55)",
                 padding: "4px 10px",
                 borderRadius: 4,
               }}
             >
-              REGISTRATION EXTENDED TILL 30 DEC 2026 · FREE REGISTRATION
+              REGISTRATION CLOSED · 30 DEC 2026
             </span>
           </motion.div>
 
@@ -138,14 +133,9 @@ export function HeroSection({
               marginTop: 36,
             }}
           >
-            <a
-              href={REGISTER_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
-            >
-              REGISTER YOUR TEAM <span className="arrow">→</span>
-            </a>
+            <button type="button" disabled className="btn btn-disabled">
+              REGISTRATION CLOSED
+            </button>
             <a href="#fuse" className="btn btn-ghost">
               HOW IT WORKS
             </a>

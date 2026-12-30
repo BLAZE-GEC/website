@@ -1,23 +1,27 @@
-import { REG_CLOSE_DATE, REG_OPEN_DATE } from "../data/event";
+import { REG_CLOSE_DATE, REG_OPEN_DATE, REGISTRATION_CLOSED } from "../data/event";
 
 // Placeholder fallback used during SSR before the client clock hydrates live telemetry.
 export const DEFAULT_TELEMETRY = {
-  phase: "Registration Extended · Open",
+  phase: "Registration Closed",
   phaseNote:
-    "Free registration extended till 30 December 2026.\nRevised dates for Bootcamp, Proposals & Finale will be revealed soon.",
-  next: "Registration closes (Extended)",
-  nextIn: "30 Dec",
-  countdownLabel: "REGISTRATION CLOSES IN",
-  pct: "calc((100% - 16.66%) * 0.160)",
+    "Registration closed on 30 December 2026.\nUpdated dates for Bootcamp, Proposals & Grand Finale will be revealed soon.",
+  next: "Expert bootcamp",
+  nextIn: "revealed soon",
+  countdownLabel: "REGISTRATION CLOSED",
+  pct: "calc((100% - 16.66%) * 0.200)",
   d: "--",
   h: "--",
   m: "--",
   s: "--",
-  nodeColors: ["#F26B1D", "#071738", "#071738", "#071738", "#071738", "#071738"],
+  nodeColors: ["#F26B1D", "#F26B1D", "#071738", "#071738", "#071738", "#071738"],
 };
 
 export function computeTelemetry(now) {
   const msPerDay = 864e5;
+  if (REGISTRATION_CLOSED || now > REG_CLOSE_DATE) {
+    return DEFAULT_TELEMETRY;
+  }
+
   const registrationOpen = now <= REG_CLOSE_DATE;
 
   if (now < REG_OPEN_DATE) {
